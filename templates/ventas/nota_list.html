@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load cache %}
+{% block title %}Notas de Venta{% endblock %}
+{% block page_title %}Notas de Venta{% endblock %}
+{% block breadcrumb %}Lista de Notas{% endblock %}
+{% block content %}
+<!-- Stats Cards -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon primary">
+      <i class="bi bi-receipt"></i>
+    </div>
+    <div class="stat-value">{{ page_obj.paginator.count }}</div>
+    <p class="stat-label">Total Notas</p>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon accent">
+      <i class="bi bi-check-circle"></i>
+    </div>
+    <div class="stat-value">{{ page_obj.paginator.count }}</div>
+    <p class="stat-label">Notas Emitidas</p>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon warning">
+      <i class="bi bi-clock"></i>
+    </div>
+    <div class="stat-value">0</div>
+    <p class="stat-label">Pendientes</p>
+  </div>
+</div>
+
+<!-- Main Content Card -->
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Gestión de Notas de Venta</h2>
+    <a class="btn success" href="{% url 'nota_create' %}">
+      <i class="bi bi-plus-circle"></i>
+      Nueva Nota
+    </a>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <form method="get" class="d-flex gap-2">
+        <div class="input-group flex-grow-1">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Buscar por número, cliente o documento">
+        </div>
+        <button class="btn" type="submit">
+          <i class="bi bi-search"></i>
+          Buscar
+        </button>
+        {% if query %}
+          <a href="{% url 'nota_list' %}" class="btn secondary">
+            <i class="bi bi-x-circle"></i>
+            Limpiar
+          </a>
+        {% endif %}
+      </form>
+    </div>
+
+    <div class="col-md-6">
+      <form method="get" action="/api/v1/notas/export/" class="row g-2">
+        <div class="col-md-3">
+          <select name="vendedor" class="form-select">
+            <option value="">Todos los vendedores</option>
+            {% for v_value, v_label in vendedores %}
+              <option value="{{ v_value }}">{{ v_label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <input type="date" name="fecha_desde" class="form-control" placeholder="Desde">
+        </div>
+        <div class="col-md-3">
+          <input type="date" name="fecha_hasta" class="form-control" placeholder="Hasta">
+        </div>
+        <div class="col-md-3">
+          <button class="btn success w-100" type="submit">
+            <i class="bi bi-download"></i>
+            Exportar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th><i class="bi bi-hash"></i> Número</th>
+          <th><i class="bi bi-calendar"></i> Fecha</th>
+          <th><i class="bi bi-person"></i> Cliente</th>
+          <th><i class="bi bi-cash"></i> Total</th>
+          <th><i class="bi bi-gear"></i> Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for n in page_obj %}
+        <tr>
+          <td>
+            <strong>{{ n.numero }}</strong>
+          </td>
+          <td>{{ n.fecha|date:"d/m/Y H:i" }}</td>
+          <td>
+            <div>
+              <strong>{{ n.cliente.nombres }} {{ n.cliente.apellidos }}</strong><br>
+              <small class="text-muted">{{ n.cliente.documento }}</small>
+            </div>
+          </td>
+          <td>
+            <strong class="text-success">${{ n.total }}</strong>
+          </td>
+          <td>
+            <div class="btn-group" role="group">
+              <a class="btn btn-sm secondary" href="{% url 'nota_detail' n.pk %}" title="Ver detalle">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a class="btn btn-sm" href="{% url 'nota_update' n.pk %}" title="Editar">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a class="btn btn-sm" href="{% url 'nota_pdf' n.pk %}" title="Descargar PDF" target="_blank">
+                <i class="bi bi-file-earmark-pdf"></i>
+              </a>
+              <a class="btn btn-sm success" href="{% url 'nota_enviar_email' n.pk %}" title="Enviar por email">
+                <i class="bi bi-envelope"></i>
+              </a>
+              <a class="btn btn-sm danger" href="{% url 'nota_delete' n.pk %}" title="Eliminar" onclick="return confirm('¿Eliminar nota {{ n.numero }}?')">
+                <i class="bi bi-trash"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center py-4">
+            <i class="bi bi-receipt-x display-4 text-muted"></i>
+            <p class="mt-2 text-muted">No se encontraron notas{% if query %} para "{{ query }}"{% endif %}</p>
+            <a class="btn success" href="{% url 'nota_create' %}">
+              <i class="bi bi-plus-circle"></i>
+              Crear primera nota
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.has_other_pages %}
+  <nav aria-label="Paginación">
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+        <li class="page-item active">
+          <span class="page-link">{{ num }}</span>
+        </li>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}">{{ num }}</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  {% if page_obj %}
+  <div class="mt-3 text-muted">
+    <small>Mostrando {{ page_obj.start_index }}-{{ page_obj.end_index }} de {{ page_obj.paginator.count }} notas</small>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

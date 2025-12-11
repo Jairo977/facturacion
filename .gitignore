@@ -1,0 +1,91 @@
+# Python
+*.py[cod]
+*$py.class
+*.so
+__pycache__/
+*.pyc
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.pytest_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Testing
+.cache/
+*.cover
+.hypothesis/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+clean_duplicates.py
+pdf_*.pdf
+test_pdf*.pdf
+update_codes.py
+
+# SSL Certificates
+ssl/
+*.pem
+*.key
+*.crt
+*.p12
+
+# Deployment
+deploy.log
+backup/
+*.tar.gz
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

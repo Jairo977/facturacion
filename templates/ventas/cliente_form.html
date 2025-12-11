@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}{% if cliente %}Editar{% else %}Nuevo{% endif %} Cliente{% endblock %}
+{% block content %}
+<div class="text-center mb-3">
+  <img src="/static/img/logo12.png" alt="Logo" style="height: 80px;">
+</div>
+<div class="card shadow-sm">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="section-title">{% if cliente %}Editar{% else %}Nuevo{% endif %} Cliente</h2>
+    <a class="btn secondary" href="{% url 'cliente_list' %}">Volver</a>
+  </div>
+  <form method="post" class="mt-2">
+    {% csrf_token %}
+    {% if form.errors %}
+    <div class="alert alert-danger">
+      <h5>Errores en el formulario:</h5>
+      <ul>
+        {% for field, errors in form.errors.items %}
+        <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Nombres</label>
+        {{ form.nombres|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Apellidos</label>
+        {{ form.apellidos|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">N° cédula o identificación</label>
+        {{ form.documento|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        {{ form.email|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Teléfono</label>
+        {{ form.telefono|add_class:'form-control' }}
+      </div>
+      <div class="col-12">
+        <label class="form-label">Dirección</label>
+        {{ form.direccion|add_class:'form-control' }}
+      </div>
+    </div>
+    <div class="mt-2">
+      <button class="btn" type="submit">{% if cliente %}Actualizar{% else %}Crear{% endif %} Cliente</button>
+      <a class="btn secondary" href="{% url 'cliente_list' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

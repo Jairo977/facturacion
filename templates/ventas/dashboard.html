@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Sistema de Facturación{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumb %}Inicio{% endblock %}
+{% block content %}
+<!-- Welcome Section -->
+<div class="card mb-4">
+  <div class="card-body text-center py-5">
+    <img src="/static/img/logo12.png" alt="Logo" class="mb-3" style="height: 80px;">
+    <h2 class="card-title mb-3">¡Bienvenido al Sistema de Facturación!</h2>
+    <p class="card-text text-muted mb-4">Gestiona tus notas de venta, clientes y productos de manera eficiente</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{% url 'nota_create' %}" class="btn success">
+        <i class="bi bi-plus-circle"></i>
+        Crear Nueva Nota
+      </a>
+      <a href="{% url 'cliente_nuevo' %}" class="btn">
+        <i class="bi bi-person-plus"></i>
+        Agregar Cliente
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Overview -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon primary">
+      <i class="bi bi-receipt"></i>
+    </div>
+    <div class="stat-value">{{ notas_count|default:0 }}</div>
+    <p class="stat-label">Total Notas</p>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon accent">
+      <i class="bi bi-people"></i>
+    </div>
+    <div class="stat-value">{{ clientes_count|default:0 }}</div>
+    <p class="stat-label">Clientes</p>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon warning">
+      <i class="bi bi-box-seam"></i>
+    </div>
+    <div class="stat-value">{{ productos_count|default:0 }}</div>
+    <p class="stat-label">Productos</p>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon primary">
+      <i class="bi bi-currency-dollar"></i>
+    </div>
+    <div class="stat-value">${{ total_ventas|default:0 }}</div>
+    <p class="stat-label">Total Ventas</p>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="bi bi-lightning"></i>
+          Acciones Rápidas
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <a href="{% url 'nota_create' %}" class="btn btn-lg w-100 d-flex align-items-center justify-content-center gap-2 py-3">
+              <i class="bi bi-plus-circle-fill"></i>
+              <span>Nueva Nota de Venta</span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a href="{% url 'cliente_nuevo' %}" class="btn btn-lg success w-100 d-flex align-items-center justify-content-center gap-2 py-3">
+              <i class="bi bi-person-plus-fill"></i>
+              <span>Registrar Cliente</span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a href="{% url 'nota_list' %}" class="btn btn-lg secondary w-100 d-flex align-items-center justify-content-center gap-2 py-3">
+              <i class="bi bi-list-ul"></i>
+              <span>Ver Todas las Notas</span>
+            </a>
+          </div>
+          <div class="col-md-6">
+            <a href="{% url 'cliente_list' %}" class="btn btn-lg secondary w-100 d-flex align-items-center justify-content-center gap-2 py-3">
+              <i class="bi bi-people-fill"></i>
+              <span>Gestionar Clientes</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="bi bi-info-circle"></i>
+          Información del Sistema
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <strong>Serie:</strong> {{ empresa.SERIE }}-{{ empresa.SUCURSAL }}
+        </div>
+        <div class="mb-3">
+          <strong>Empresa:</strong> {{ empresa.NAME }}
+        </div>
+        <div class="mb-3">
+          <strong>Dirección:</strong> {{ empresa.ADDRESS }}
+        </div>
+        <div class="mb-3">
+          <strong>Teléfono:</strong> {{ empresa.PHONE }}
+        </div>
+        <div class="mb-3">
+          <strong>Email:</strong> {{ empresa.EMAIL }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h5 class="card-title mb-0">
+          <i class="bi bi-clock-history"></i>
+          Actividad Reciente
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="text-center text-muted py-3">
+          <i class="bi bi-graph-up display-4"></i>
+          <p class="mt-2">Próximamente: Historial de actividades</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

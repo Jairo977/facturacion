@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Nota de Venta - {{ nota.numero }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1cm;
+    }
+
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      color: #333;
+      line-height: 1.4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    /* ==================== HEADER SIN FONDO ==================== */
+    .header {
+      padding: 10px 0;
+      margin-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .logo {
+      width: 160px;
+      height: auto;
+    }
+
+    .company-name {
+      font-size: 22pt;
+      font-weight: bold;
+      margin: 0;
+      color: #333;
+    }
+
+    .info-right {
+      text-align: right;
+      font-size: 9pt;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Título NOTA DE VENTA debajo del header */
+    .title-nota {
+      background: white;
+      color: #007bff;
+      font-size: 16pt;
+      font-weight: bold;
+      padding: 8px 15px;
+      text-align: center;
+      margin: 0 0 10px 0;
+      border-bottom: 3px solid #007bff;
+    }
+
+    .info-right {
+      text-align: right;
+      font-size: 9pt;
+      line-height: 1.6;
+      min-width: 250px;
+    }
+
+    .company-name {
+      font-size: 18pt;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .invoice-data {
+      margin-top: 8px;
+      font-size: 9pt;
+    }
+
+    /* ==================== CONTENEDOR EMPRESA-CLIENTE ==================== */
+    .info-container {
+      margin: 10px 0;
+      padding: 12px 15px;
+      background: #e3f2fd;
+      border: 2px solid #007bff;
+      display: flex;
+      gap: 50px;
+      font-size: 8.5pt;
+      color: #333;
+      line-height: 1.4;
+    }
+
+    .info-column {
+      flex: 1;
+    }
+
+    .section-title {
+      font-weight: bold;
+      color: #007bff;
+      font-size: 10pt;
+      display: block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 9pt;
+    }
+
+    .items-table th {
+      background: #f8f9fa;
+      color: #333;
+      padding: 6px 8px;
+      text-align: left;
+      font-weight: bold;
+      border-bottom: 2px solid #007bff;
+    }
+
+    .items-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .text-right { text-align: right; }
+
+    .totals-section {
+      width: 340px;
+      margin-left: auto;
+      margin-top: 10px;
+      font-size: 10pt;
+    }
+
+    .totals-section > div {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 12px;
+    }
+
+    .subtotal-row, .tax-row { background: #f8f9fa; }
+
+    .total-row {
+      background: #007bff;
+      color: white;
+      font-weight: bold;
+      font-size: 15pt;
+    }
+
+    .observations-section {
+      margin: 10px 0;
+      padding: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 8.5pt;
+      color: #92400e;
+    }
+
+    .footer-section {
+      margin-top: 15px;
+      padding: 12px;
+      background: #f8f9fa;
+      font-size: 7.5pt;
+      text-align: center;
+      line-height: 1.3;
+      color: #555;
+    }
+
+    .qr-code {
+      width: 90px;
+      height: 90px;
+      padding: 5px;
+      background: white;
+      border: 2px solid #ddd;
+      margin-top: 8px;
+    }
+
+    .items-table, .totals-section, .footer-section {
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER SIMPLE -->
+    <div class="header">
+      <div>
+        {% if logo_base64 %}
+          <img src="data:image/png;base64,{{ logo_base64 }}" alt="Logo" class="logo">
+        {% endif %}
+        <div style="margin-top: 10px; font-size: 9pt; line-height: 1.6;">
+          {{ empresa.NAME }}<br>
+          {{ empresa.ADDRESS }}<br>
+          Tel: {{ empresa.PHONE }}<br>
+          Email: {{ empresa.EMAIL }}
+        </div>
+      </div>
+      
+      <div class="info-right">
+        N° {{ nota.numero }} | Fecha: {{ nota.fecha|date:"d/m/Y H:i" }} | {% if nota.vendedor %}Vendedor: {{ nota.get_vendedor_display }}{% endif %}
+      </div>
+    </div>
+
+    <!-- TÍTULO NOTA DE VENTA -->
+    <div class="title-nota">NOTA DE VENTA</div>
+
+    <!-- CONTENEDOR EMPRESA Y CLIENTE EN UN SOLO CUADRO -->
+    <div class="info-container">
+      <div class="info-column">
+        <span class="section-title">Cliente:</span>
+        {{ nota.cliente.nombres }} {{ nota.cliente.apellidos }}<br>
+        Documento: {{ nota.cliente.documento|default:"-" }}<br>
+        Dirección: {{ nota.cliente.direccion|default:"-" }}<br>
+        Tel: {{ nota.cliente.telefono|default:"-" }}<br>
+        Email: {{ nota.cliente.email|default:"-" }}<br>
+        {% if nota.forma_pago %}Forma de Pago: {{ nota.get_forma_pago_display }}{% endif %}
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:12pt; font-weight:500; color:#007bff; margin:15px 0 10px;">
+      DETALLE DE LA NOTA DE VENTA
+    </div>
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width:12%">Código</th>
+          <th style="width:45%">Descripción</th>
+          <th class="text-right" style="width:10%">Cant.</th>
+          <th class="text-right" style="width:16%">P. Unitario</th>
+          <th class="text-right" style="width:17%">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in nota.items.all %}
+        <tr>
+          <td>{{ item.codigo|default:"-" }}</td>
+          <td>{{ item.descripcion }}</td>
+          <td class="text-right">{{ item.cantidad }}</td>
+          <td class="text-right">${{ item.precio_unitario|floatformat:2 }}</td>
+          <td class="text-right">${{ item.total_linea|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center; color:#999;">Sin productos</td></tr>
+        {% endfor %}
+        <tr class="subtotal-row">
+          <td colspan="4" class="text-right">Subtotal</td>
+          <td class="text-right"><strong>${{ nota.subtotal|floatformat:2 }}</strong></td>
+        </tr>
+        <tr class="tax-row">
+          <td colspan="4" class="text-right">{{ nota.impuesto_nombre }} {{ nota.impuesto_porcentaje }}%</td>
+          <td class="text-right"><strong>${{ nota.impuesto_valor|floatformat:2 }}</strong></td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="4" class="text-right">TOTAL A PAGAR</td>
+          <td class="text-right"><strong>${{ nota.total|floatformat:2 }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    {% if nota.observaciones %}
+    <div class="observations-section">
+      <strong>Observaciones:</strong><br>
+      {{ nota.observaciones|linebreaks }}
+    </div>
+    {% endif %}
+
+    <div class="footer-section">
+      <strong>IMPORTANTE:</strong> Esta nota de venta <u>NO TIENE VALIDEZ TRIBUTARIA</u>. 
+      Es únicamente un comprobante interno de entrega de productos y servicios.<br><br>
+      <strong>Términos y Condiciones:</strong><br>
+      • Garantía de 6 meses por defectos de fábrica.<br>
+      • Cambios en 7 días presentando esta nota.<br>
+      • No se aceptan devoluciones de software ni consumibles.<br>
+      • Consultas al {{ empresa.PHONE }}.<br><br>
+      Generado el {{ nota.fecha|date:"d/m/Y H:i:s" }}
+
+      <div style="margin-top:15px;">
+        {% if qr_base64 %}
+          <img src="data:image/png;base64,{{ qr_base64 }}" alt="QR" class="qr-code">
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
