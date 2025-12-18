@@ -108,7 +108,7 @@ function autocompletarProducto(input, productoData, type) {
 
 // Configurar autocomplete para un input de producto
 function configurarProductoInput(input) {
-    // Evitar duplicar listeners
+    // ✅ Evitar duplicar listeners
     if (input.dataset.configured === 'true') return;
     input.dataset.configured = 'true';
     

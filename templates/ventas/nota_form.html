@@ -5,17 +5,17 @@
 {% block content %}
 <style>
   .page-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #667eea;
     color: white;
     padding: 30px 20px;
     border-radius: 10px;
     margin-bottom: 30px;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   
   .page-header img {
     height: 60px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   }
   
   .page-header h1 {
@@ -26,12 +26,12 @@
   }
   
   .cliente-search-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #667eea;
     color: white;
     border-radius: 12px;
     padding: 25px;
     margin-bottom: 30px;
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   
   .cliente-search-card h3 {
@@ -54,7 +54,7 @@
     color: #333;
     padding: 12px 15px;
     font-size: 15px;
-    transition: all 0.3s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   
   .cliente-search-card .form-control::placeholder {
@@ -74,13 +74,12 @@
     border: 2px solid white;
     color: #667eea;
     background: white;
-    transition: all 0.3s ease;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
   }
   
   .cliente-search-card .btn:hover {
-    background: #f0f0f0;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    background: #f8f8f8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   
   .search-hint {
@@ -93,12 +92,12 @@
     background: white;
     border-radius: 12px;
     border: none;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     overflow: hidden;
   }
   
   .form-card .card-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #667eea;
     color: white;
     padding: 18px;
     border: none;
@@ -111,7 +110,7 @@
   }
   
   .cliente-info-card {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: #f5f7fa;
     border-radius: 12px;
     padding: 25px;
     margin-bottom: 30px;
@@ -127,27 +126,27 @@
     border-radius: 8px;
     border: 2px solid #e0e0e0;
     padding: 10px 14px;
-    transition: all 0.3s ease;
+    transition: border-color 0.15s ease;
   }
   
   .cliente-info-card .form-control:focus {
     border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.05);
   }
   
   .btn-criar-cliente {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: #f5576c;
     color: white;
     border: none;
     border-radius: 8px;
     font-weight: 600;
     padding: 12px 20px;
-    transition: all 0.3s ease;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
   }
   
   .btn-criar-cliente:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+    background: #e64250;
+    box-shadow: 0 2px 8px rgba(245, 87, 108, 0.2);
   }
 
   .eliminar-item {
@@ -159,14 +158,13 @@
     font-size: 16px !important;
     font-weight: bold !important;
     cursor: pointer !important;
-    transition: all 0.2s ease !important;
+    transition: background-color 0.15s ease !important;
     min-width: 40px !important;
   }
 
   .eliminar-item:hover {
     background: #ff3838 !important;
-    transform: scale(1.1) !important;
-    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3) !important;
+    box-shadow: 0 1px 4px rgba(255, 71, 87, 0.2) !important;
   }
 
 </style>

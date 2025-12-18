@@ -5,8 +5,8 @@ from django.utils import timezone
 class Cliente(models.Model):
     nombres = models.CharField(max_length=200)
     apellidos = models.CharField(max_length=200, blank=True)
-    documento = models.CharField(max_length=50, blank=True, verbose_name="N° cédula o identificación")
-    email = models.EmailField(blank=True)
+    documento = models.CharField(max_length=50, blank=True, verbose_name="N° cédula o identificación", db_index=True)
+    email = models.EmailField(blank=True, db_index=True)
     telefono = models.CharField(max_length=50, blank=True)
     direccion = models.CharField(max_length=255, blank=True)
 
@@ -126,7 +126,7 @@ class NotaVenta(models.Model):
         ("jairo_ruiz", "Jairo Ruiz"),
     ]
 
-    numero = models.CharField(max_length=50, unique=True, blank=True)
+    numero = models.CharField(max_length=50, unique=True, blank=True, db_index=True)
     serie = models.CharField(max_length=10, default='001')
     sucursal = models.CharField(max_length=10, default='001')
     fecha = models.DateTimeField(default=timezone.now)
@@ -134,7 +134,7 @@ class NotaVenta(models.Model):
     vendedor = models.CharField(max_length=100, choices=VENDEDOR_CHOICES, blank=True)
     canal = models.CharField(max_length=100, blank=True)
     forma_pago = models.CharField(max_length=50, choices=FORMA_PAGO_CHOICES, blank=True, verbose_name="Forma de pago")
-    estado = models.CharField(max_length=20, choices=ESTADO_CHOICES, default="emitida")
+    estado = models.CharField(max_length=20, choices=ESTADO_CHOICES, default="emitida", db_index=True)
 
     subtotal = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     impuesto_nombre = models.CharField(max_length=20, blank=True, default="IVA")

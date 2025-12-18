@@ -120,11 +120,15 @@ def home(request):
     from django.db.models import Count, Sum
     from .models import NotaVenta, Cliente, Producto
 
+    stats = NotaVenta.objects.filter(estado='emitida').aggregate(
+        notas=Count('id'),
+        total_ventas=Sum('total')
+    )
     context = {
-        'notas_count': NotaVenta.objects.count(),
+        'notas_count': stats['notas'] or 0,
         'clientes_count': Cliente.objects.count(),
         'productos_count': Producto.objects.count(),
-        'total_ventas': NotaVenta.objects.filter(estado='emitida').aggregate(total=Sum('total'))['total'] or 0,
+        'total_ventas': stats['total_ventas'] or 0,
         'empresa': settings.COMPANY,
     }
 
@@ -355,7 +359,7 @@ def buscar_productos(request):
             Q(codigo__icontains=query) |
             Q(nombre__icontains=query) |
             Q(sku__icontains=query)
-        )  # Optimizado con índices en campos de búsqueda
+        ).order_by('-id')[:20]  # Limitar a 20 resultados
         data = [{
             'id': p.id,
             'codigo': p.codigo,
