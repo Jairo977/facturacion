@@ -53,7 +53,7 @@ DATABASES = {
         'NAME': 'facturas',
         'USER': 'facturas_user',
         'PASSWORD': '1997',
-        'HOST': 'localhost',
+        'HOST': '192.168.100.50',
         'PORT': '5432',
     }
 }
