@@ -162,6 +162,116 @@ function mostrarBotonesCliente(mostrar) {
     }
 }
 
+// Función para bloquear/desbloquear campos del cliente
+function bloquearCamposCliente(bloquear) {
+    const campos = ['cliente_nombres', 'cliente_apellidos', 'cliente_documento', 'cliente_email', 'cliente_telefono'];
+    campos.forEach(name => {
+        const el = document.querySelector(`input[name="${name}"]`);
+        if (el) {
+            if (bloquear) {
+                el.setAttribute('readonly', 'readonly');
+                el.style.backgroundColor = '#f8f9fa';
+                el.style.opacity = '0.7';
+            } else {
+                el.removeAttribute('readonly');
+                el.style.backgroundColor = '';
+                el.style.opacity = '';
+            }
+        }
+    });
+    
+    // Campo dirección
+    const dir = document.querySelector('textarea[name="cliente_direccion"]');
+    if (dir) {
+        if (bloquear) {
+            dir.setAttribute('readonly', 'readonly');
+            dir.style.backgroundColor = '#f8f9fa';
+            dir.style.opacity = '0.7';
+        } else {
+            dir.removeAttribute('readonly');
+            dir.style.backgroundColor = '';
+            dir.style.opacity = '';
+        }
+    }
+}
+
+// Función para crear un nuevo cliente
+function crearCliente() {
+    log('👤 Creando nuevo cliente...');
+    
+    const clienteData = {
+        nombres: document.querySelector('input[name="cliente_nombres"]').value.trim(),
+        apellidos: document.querySelector('input[name="cliente_apellidos"]').value.trim(),
+        documento: document.querySelector('input[name="cliente_documento"]').value.trim(),
+        email: document.querySelector('input[name="cliente_email"]').value.trim(),
+        telefono: document.querySelector('input[name="cliente_telefono"]').value.trim(),
+        direccion: document.querySelector('textarea[name="cliente_direccion"]').value.trim()
+    };
+    
+    // Validar campos requeridos
+    if (!clienteData.nombres || !clienteData.apellidos || !clienteData.documento) {
+        mostrarMensajeCliente('danger', 
+            'Los campos Nombres, Apellidos y Documento son obligatorios.', 
+            '<i class="fas fa-exclamation-triangle"></i>');
+        return;
+    }
+    
+    // Mostrar loading
+    const guardarBtn = document.getElementById('guardar_cliente');
+    if (guardarBtn) {
+        guardarBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+        guardarBtn.disabled = true;
+    }
+    
+    fetch('/api/v1/clientes/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify(clienteData)
+    })
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        log('✅ Cliente creado:', data);
+        
+        // Actualizar campo cliente oculto
+        document.getElementById('id_cliente').value = data.id;
+        
+        // Bloquear campos nuevamente
+        bloquearCamposCliente(true);
+        
+        // Mostrar mensaje de éxito
+        mostrarMensajeCliente('success', 
+            `✓ Cliente <strong>${data.nombres} ${data.apellidos}</strong> creado exitosamente.`, 
+            '<i class="fas fa-check-circle"></i>');
+        
+        // Ocultar botones de acción
+        mostrarBotonesCliente(false);
+        
+        // Limpiar campo de búsqueda
+        if (elementos.buscarDocumentoInput) {
+            elementos.buscarDocumentoInput.value = '';
+        }
+    })
+    .catch(error => {
+        logError('Error al crear cliente:', error);
+        mostrarMensajeCliente('danger', 
+            `Error al crear cliente: ${error.message}`, 
+            '<i class="fas fa-exclamation-circle"></i>');
+    })
+    .finally(() => {
+        // Restaurar botón
+        if (guardarBtn) {
+            guardarBtn.innerHTML = '<i class="fas fa-save"></i> Guardar';
+            guardarBtn.disabled = false;
+        }
+    });
+}
+
 // Función para mostrar mensaje
 function mostrarMensajeCliente(tipo, mensaje, icono = '') {
     if (!elementos.clienteMensaje) return;
@@ -192,6 +302,9 @@ function limpiarCamposCliente() {
     if (dir) dir.value = '';
     const idCliente = document.getElementById('id_cliente');
     if (idCliente) idCliente.value = '';
+    
+    // Bloquear campos después de limpiar
+    bloquearCamposCliente(true);
 }
 
 // Función para buscar cliente por documento
@@ -228,10 +341,13 @@ function buscarClientePorDocumento(documento) {
                 document.querySelector('textarea[name="cliente_direccion"]').value = cliente.direccion || '';
                 document.getElementById('id_cliente').value = cliente.id;
 
+                // Bloquear campos cuando se encuentra cliente existente
+                bloquearCamposCliente(true);
+
                 mostrarMensajeCliente('success',
                     `✓ Cliente encontrado: <strong>${cliente.nombres} ${cliente.apellidos}</strong>`,
                     '<i class="fas fa-check-circle"></i>');
-                mostrarBotonesCliente(true);
+                mostrarBotonesCliente(false); // No mostrar botones para cliente existente
             } else {
                 mostrarMensajeCliente('info',
                     'Cliente no encontrado. Complete los datos para crear uno nuevo.',
@@ -267,6 +383,9 @@ function configurarEventListeners() {
     mostrarBotonesCliente(false);
     ocultarMensajeCliente();
     configurarProductos();
+    
+    // Inicialmente bloquear campos del cliente
+    bloquearCamposCliente(true);
 
     // Event listener para botón buscar cliente
     if (elementos.buscarClienteBtn) {
@@ -283,6 +402,48 @@ function configurarEventListeners() {
                 e.preventDefault();
                 buscarClientePorDocumento(this.value.trim());
             }
+        });
+    }
+
+    // Event listener para botón crear cliente nuevo
+    const crearClienteBtn = document.getElementById('crear_cliente');
+    if (crearClienteBtn) {
+        crearClienteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Limpiar campos y desbloquearlos
+            limpiarCamposCliente();
+            bloquearCamposCliente(false);
+            mostrarMensajeCliente('info', 
+                'Complete los datos del nuevo cliente y haga clic en "Guardar".', 
+                '<i class="fas fa-user-plus"></i>');
+            mostrarBotonesCliente(true);
+            
+            // Limpiar campo de búsqueda
+            if (elementos.buscarDocumentoInput) {
+                elementos.buscarDocumentoInput.value = '';
+            }
+        });
+    }
+
+    // Event listener para botón guardar cliente
+    const guardarClienteBtn = document.getElementById('guardar_cliente');
+    if (guardarClienteBtn) {
+        guardarClienteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            crearCliente();
+        });
+    }
+
+    // Event listener para botón cancelar cliente
+    const cancelarClienteBtn = document.getElementById('cancelar_cliente');
+    if (cancelarClienteBtn) {
+        cancelarClienteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            limpiarCamposCliente();
+            mostrarMensajeCliente('info', 
+                'Operación cancelada. Busque un cliente existente o cree uno nuevo.', 
+                '<i class="fas fa-times"></i>');
+            mostrarBotonesCliente(false);
         });
     }
 
