@@ -1,10 +1,11 @@
 from pathlib import Path
+import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-test-key'
 DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.100.46', '192.168.100.67', '0.0.0.0', '192.168.100.50']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.100.46', '192.168.100.67', '0.0.0.0', '192.168.100.50', 'testserver']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -50,11 +51,11 @@ WSGI_APPLICATION = 'facturas.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'facturas',
-        'USER': 'facturas_user',
-        'PASSWORD': '1997',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'NAME': os.getenv('DB_NAME', 'facturas'),
+        'USER': os.getenv('DB_USER', 'facturas_user'),
+        'PASSWORD': os.getenv('DB_PASSWORD', '1997'),
+        'HOST': os.getenv('DB_HOST', '192.168.100.50'),
+        'PORT': os.getenv('DB_PORT', '5432'),
     }
 }
 
@@ -86,10 +87,6 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-import os
-
-# ... existing code ...
 
 # Configuración de email (Brevo)
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'

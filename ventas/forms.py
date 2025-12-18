@@ -28,6 +28,14 @@ class ProductoForm(forms.ModelForm):
 
 
 class NotaVentaForm(forms.ModelForm):
+    # Campos adicionales para cliente
+    cliente_nombres = forms.CharField(max_length=100, required=False, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nombres'}))
+    cliente_apellidos = forms.CharField(max_length=100, required=False, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Apellidos'}))
+    cliente_documento = forms.CharField(max_length=20, required=False, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Documento'}))
+    cliente_email = forms.EmailField(required=False, widget=forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Email'}))
+    cliente_telefono = forms.CharField(max_length=20, required=False, widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Teléfono'}))
+    cliente_direccion = forms.CharField(max_length=200, required=False, widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 2, 'placeholder': 'Dirección'}))
+
     class Meta:
         model = NotaVenta
         fields = ('cliente', 'vendedor', 'canal', 'forma_pago', 'observaciones', 'impuesto_porcentaje')
@@ -42,6 +50,8 @@ class NotaVentaForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Hacer el campo cliente no requerido
+        self.fields['cliente'].required = False
         # Establecer valor por defecto para impuesto_porcentaje
         if not self.instance.pk:
             self.fields['impuesto_porcentaje'].initial = 0
@@ -55,6 +65,25 @@ class NotaVentaForm(forms.ModelForm):
         cliente_field.choices = choices
         cliente_field.widget.attrs.update({'class': 'form-select'})
 
+    def clean(self):
+        cleaned_data = super().clean()
+        cliente = cleaned_data.get('cliente')
+        cliente_nombres = cleaned_data.get('cliente_nombres')
+
+        # Solo validar cliente si se está intentando enviar el formulario con datos
+        # Si no hay cliente ni datos de cliente, permitir que continúe (para búsqueda)
+        if not cliente and not cliente_nombres:
+            # No hacer validación estricta aquí, dejar que el JavaScript maneje la UX
+            pass
+        elif not cliente and cliente_nombres:
+            # Si hay datos para crear un cliente, validar que estén completos
+            required_fields = ['cliente_nombres', 'cliente_apellidos', 'cliente_documento']
+            for field in required_fields:
+                if not cleaned_data.get(field):
+                    raise forms.ValidationError(f"El campo {field.replace('cliente_', '')} es requerido para crear un nuevo cliente.")
+        
+        return cleaned_data
+
 
 class NotaItemForm(forms.ModelForm):
     class Meta:
@@ -62,7 +91,7 @@ class NotaItemForm(forms.ModelForm):
         fields = ('codigo', 'descripcion', 'cantidad', 'precio_unitario', 'descuento')
         widgets = {
             'codigo': forms.TextInput(attrs={'class': 'form-control producto-codigo'}),
-            'descripcion': forms.TextInput(attrs={'class': 'form-control producto-descripcion', 'style': 'min-width: 300px;'}),
+            'descripcion': forms.Textarea(attrs={'class': 'form-control producto-descripcion', 'rows': 2}),
             'cantidad': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'value': '1'}),
             'precio_unitario': forms.NumberInput(attrs={'class': 'form-control producto-precio', 'step': '0.01'}),
             'descuento': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'value': '0'}),
@@ -80,7 +109,7 @@ class NotaItemForm(forms.ModelForm):
 NotaItemFormSet = modelformset_factory(
     NotaItem,
     form=NotaItemForm,
-    extra=3,  # Número de formularios vacíos adicionales
+    extra=1,  # Mostrar solo 1 formulario vacío (menos confuso)
     can_delete=True,
     min_num=0,  # Permitir 0 items inicialmente
     validate_min=False
