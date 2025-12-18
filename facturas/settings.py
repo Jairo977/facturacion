@@ -49,12 +49,8 @@ WSGI_APPLICATION = 'facturas.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'facturas',
-        'USER': 'facturas_user',
-        'PASSWORD': '1997',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
