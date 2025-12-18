@@ -3,389 +3,417 @@
 {% load cache %}
 {% block title %}{% if nota %}Editar{% else %}Nueva{% endif %} Nota de Venta{% endblock %}
 {% block content %}
-<style>
-  .page-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 30px 20px;
-    border-radius: 10px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-  }
-  
-  .page-header img {
-    height: 60px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-  }
-  
-  .page-header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-top: 15px;
-    margin-bottom: 0;
-  }
-  
-  .cliente-search-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 30px;
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
-  }
-  
-  .cliente-search-card h3 {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  
-  .cliente-search-card .input-group {
-    margin-bottom: 15px;
-  }
-  
-  .cliente-search-card .form-control {
-    border-radius: 8px;
-    border: 2px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.95);
-    color: #333;
-    padding: 12px 15px;
-    font-size: 15px;
-    transition: all 0.3s ease;
-  }
-  
-  .cliente-search-card .form-control::placeholder {
-    color: #999;
-  }
-  
-  .cliente-search-card .form-control:focus {
-    background: white;
-    border-color: white;
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
-  }
-  
-  .cliente-search-card .btn {
-    border-radius: 8px;
-    font-weight: 600;
-    padding: 10px 18px;
-    border: 2px solid white;
-    color: #667eea;
-    background: white;
-    transition: all 0.3s ease;
-  }
-  
-  .cliente-search-card .btn:hover {
-    background: #f0f0f0;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  }
-  
-  .search-hint {
-    font-size: 13px;
-    color: rgba(255,255,255,0.85);
-    margin-top: 10px;
-  }
-  
-  .form-card {
-    background: white;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    overflow: hidden;
-  }
-  
-  .form-card .card-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 18px;
-    border: none;
-  }
-  
-  .form-card .card-header h5 {
-    margin: 0;
-    font-weight: 700;
-    font-size: 16px;
-  }
-  
-  .cliente-info-card {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 30px;
-  }
-  
-  .cliente-info-card .form-label {
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 8px;
-  }
-  
-  .cliente-info-card .form-control {
-    border-radius: 8px;
-    border: 2px solid #e0e0e0;
-    padding: 10px 14px;
-    transition: all 0.3s ease;
-  }
-  
-  .cliente-info-card .form-control:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-  }
-  
-  .btn-criar-cliente {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    padding: 12px 20px;
-    transition: all 0.3s ease;
-  }
-  
-  .btn-criar-cliente:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
-  }
-
-  .eliminar-item {
-    background: #ff4757 !important;
-    border: none !important;
-    color: white !important;
-    padding: 6px 10px !important;
-    border-radius: 6px !important;
-    font-size: 16px !important;
-    font-weight: bold !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
-    min-width: 40px !important;
-  }
-
-  .eliminar-item:hover {
-    background: #ff3838 !important;
-    transform: scale(1.1) !important;
-    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.3) !important;
-  }
-
-</style>
-
-<div class="page-header text-center">
-  <img src="/static/img/logo12.png" alt="Logo">
-  <h1>{% if nota %}Editar{% else %}Emitir{% endif %} Nota de Venta</h1>
+<div class="text-center mb-3">
+  <img src="/static/img/logo12.png" alt="Logo" style="height: 80px;">
 </div>
-
-<form method="post">
-  {% csrf_token %}
-  
-  <!-- SECCIÓN DE BÚSQUEDA Y CREACIÓN DE CLIENTE - DESTACADA -->
-  <div class="cliente-search-card">
-    <h3>
-      <i class="fas fa-search"></i>
-      Información del Cliente
-    </h3>
-    
-    <!-- Mensajes de estado -->
-    <div id="cliente_mensaje" class="alert d-none" role="alert"></div>
-    
-    <!-- Búsqueda de cliente -->
-    <div class="mb-2">
-      <label class="form-label text-white fw-bold">📋 Buscar Cliente Existente</label>
-      <div class="input-group">
-        <input type="text" id="buscar_documento" class="form-control" 
-               placeholder="Ej: 0503410052 (Ingrese su número de cédula)" 
-               aria-label="Buscar cliente por documento">
-        <button class="btn btn-light" type="button" id="buscar_cliente">
-          <i class="fas fa-search"></i> Buscar
-        </button>
-      </div>
-      <div class="search-hint">💡 Busque un cliente existente usando su número de cédula o documento</div>
+<div class="card shadow-sm">
+  <h2 class="section-title">{% if nota %}Editar{% else %}Emitir{% endif %} Nota de Venta</h2>
+  <form method="post" class="mt-2">
+    {% csrf_token %}
+    {% if form.errors %}
+    <div class="alert alert-danger">
+      <h5>Errores en el formulario:</h5>
+      <ul>
+        {% for field, errors in form.errors.items %}
+        <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
     </div>
-    
-    <!-- Botón para crear cliente nuevo -->
-    <div class="mt-3">
-      <button class="btn btn-criar-cliente w-100" type="button" id="crear_cliente">
-        <i class="fas fa-plus-circle"></i> ➕ Crear Cliente Nuevo
-      </button>
-    </div>
-  </div>
-
-  {% if form.errors %}
-  <div class="alert alert-danger" role="alert">
-    <h5><i class="fas fa-exclamation-circle"></i> Errores en el formulario:</h5>
-    <ul>
-      {% for field, errors in form.errors.items %}
-      <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+    {% endif %}
+    {% if formset.errors %}
+    <div class="alert alert-danger">
+      <h5>Errores en los items:</h5>
+      {% for form_errors in formset.errors %}
+      {% if form_errors %}
+      <ul>
+        {% for field, errors in form_errors.items %}
+        <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
       {% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-  
-  {% if formset.non_form_errors %}
-  <div class="alert alert-danger" role="alert">
-    <h5><i class="fas fa-exclamation-circle"></i> Errores en los items:</h5>
-    <ul>
-    {% for error in formset.non_form_errors %}
-      <li>{{ error }}</li>
-    {% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-  <div class="row">
-    <!-- COLUMNA PRINCIPAL: ITEMS -->
-    <div class="col-lg-8 mb-4">
-      <div class="form-card">
-        <div class="card-header">
-          <h5><i class="fas fa-list-check"></i> Artículos de la Nota</h5>
+    </div>
+    {% endif %}
+    <div class="row">
+      <div class="col-md-8">
+        <div class="mb-3">
+          <label class="form-label">Observaciones</label>
+          {{ form.observaciones|add_class:'form-control' }}
         </div>
-        <div class="card-body" style="padding: 25px;">
-          <!-- Observaciones -->
-          <div class="mb-4">
-            <label class="form-label fw-bold">📝 Observaciones (opcional)</label>
-            {{ form.observaciones|add_class:'form-control'|attr:'placeholder:Agregue alguna nota o comentario sobre la venta...'|attr:'rows:3' }}
+        <h3 class="section-title mt-3">Ítems</h3>
+        {{ formset.management_form }}
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Cantidad</th>
+              <th>Precio Unitario</th>
+              <th>Descuento</th>
+              {% if nota %}<th>Eliminar</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in formset %}
+            <tr>
+              <td>
+                {{ f.codigo|add_class:'form-control producto-codigo' }}
+              </td>
+              <td>{{ f.descripcion|add_class:'form-control producto-descripcion' }}
+              </td>
+              <td>{{ f.cantidad|add_class:'form-control' }}</td>
+              <td>{{ f.precio_unitario|add_class:'form-control producto-precio' }}</td>
+              <td>{{ f.descuento|add_class:'form-control' }}</td>
+              {% if nota %}<td>{{ f.DELETE }}</td>{% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="mt-2">
+          <button class="btn" type="submit" onclick="return validarFormulario()">{% if nota %}Actualizar{% else %}Emitir{% endif %}</button>
+          {% if nota %}<a class="btn secondary" href="{% url 'nota_detail' nota.pk %}">Cancelar</a>{% endif %}
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">
+            <h5>Información del Cliente</h5>
           </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label">N° cédula o identificación del Cliente</label>
+              <input type="text" id="cliente_documento" class="form-control" placeholder="Ingrese cédula o identificación">
+            </div>
+            <div class="mb-3">
+              <button type="button" id="buscar_cliente" class="btn w-100">Buscar Cliente</button>
+            </div>
+            <div class="mb-3">
+              <a href="{% url 'cliente_nuevo' %}" class="btn btn-secondary w-100">Crear Nuevo Cliente</a>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Cliente</label>
+              {{ form.cliente|add_class:'form-control' }}
+            </div>
 
-          <!-- Items table -->
-          {{ formset.management_form }}
-          <div class="table-responsive">
-            <table class="table table-hover" id="items-table" style="margin-bottom: 0;">
-              <thead style="background: #f8f9fa;">
-                <tr>
-                  <th style="color: #667eea; font-weight: 700;">Código</th>
-                  <th style="color: #667eea; font-weight: 700;">Descripción</th>
-                  <th style="color: #667eea; font-weight: 700;">Cantidad</th>
-                  <th style="color: #667eea; font-weight: 700;">Precio Unit.</th>
-                  <th style="color: #667eea; font-weight: 700;">Descuento</th>
-                  <th style="color: #667eea; font-weight: 700;">Acción</th>
-                </tr>
-              </thead>
-              <tbody id="items-tbody">
-                {% for f in formset %}
-                <tr style="border-bottom: 1px solid #eee;" data-form-index="{{ forloop.counter0 }}">
-                  <td>
-                    {{ f.codigo|add_class:'form-control form-control-sm producto-codigo'|attr:'placeholder:Ej: LAP001' }}
-                  </td>
-                  <td>
-                    {{ f.descripcion|add_class:'form-control form-control-sm producto-descripcion'|attr:'placeholder:Ej: Laptop HP Ryzen' }}
-                  </td>
-                  <td>
-                    {{ f.cantidad|add_class:'form-control form-control-sm'|attr:'placeholder:1' }}
-                  </td>
-                  <td>
-                    {{ f.precio_unitario|add_class:'form-control form-control-sm producto-precio'|attr:'placeholder:350.00' }}
-                  </td>
-                  <td>
-                    {{ f.descuento|add_class:'form-control form-control-sm'|attr:'placeholder:0' }}
-                  </td>
-                  <td>
-                    <button type="button" class="btn btn-sm btn-danger eliminar-item" title="Eliminar artículo">
-                      🗑️
-                    </button>
-                  </td>
-                </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          </div>
+            <!-- Información del Cliente Seleccionado -->
+            <div id="cliente-info" class="cliente-info-section" style="display: none;">
+              <hr>
+              <h6 class="text-primary mb-3">Cliente Seleccionado</h6>
+              <div class="cliente-detail mb-2">
+                <strong>Nombres:</strong>
+                <span id="cliente-nombres">-</span>
+              </div>
+              <div class="cliente-detail mb-2">
+                <strong>Apellidos:</strong>
+                <span id="cliente-apellidos">-</span>
+              </div>
+              <div class="cliente-detail mb-2">
+                <strong>Cédula:</strong>
+                <span id="cliente-documento-info">-</span>
+              </div>
+              <div class="cliente-detail mb-2">
+                <strong>Email:</strong>
+                <span id="cliente-email">-</span>
+              </div>
+              <div class="cliente-detail mb-2">
+                <strong>Teléfono:</strong>
+                <span id="cliente-telefono">-</span>
+              </div>
+              <div class="cliente-detail mb-2">
+                <strong>Dirección:</strong>
+                <span id="cliente-direccion">-</span>
+              </div>
+            </div>
 
-          <!-- Botón para agregar item -->
-          <div class="mt-3 mb-4">
-            <button type="button" class="btn btn-outline-success btn-sm" id="agregar-item">
-              <i class="fas fa-plus-circle"></i> Agregar Artículo
-            </button>
-          </div>
-
-          <!-- Botón enviar -->
-          <div class="mt-4 d-flex gap-2">
-            <button class="btn btn-primary px-5" type="submit" onclick="return validarFormulario()">
-              <i class="fas fa-check-circle"></i> {% if nota %}Actualizar Nota{% else %}✅ Emitir Nota{% endif %}
-            </button>
-            {% if nota %}<a class="btn btn-secondary px-5" href="{% url 'nota_detail' nota.pk %}">Cancelar</a>{% endif %}
+            <div class="mb-3">
+              <label class="form-label">Vendedor</label>
+              {{ form.vendedor }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Forma de pago</label>
+              {{ form.forma_pago }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Impuesto (%)</label>
+              {{ form.impuesto_porcentaje|add_class:'form-control' }}
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </form>
+</div>
+<script>
+document.getElementById('buscar_cliente').addEventListener('click', function() {
+    const documento = document.getElementById('cliente_documento').value;
+    if (!documento) {
+        alert('Ingrese un documento');
+        return;
+    }
+    fetch(`/api/cliente/buscar/?documento=${documento}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.encontrado) {
+                // Seleccionar el cliente en el select
+                const select = document.querySelector('select[name="cliente"]');
+                select.value = data.id;
 
-    <!-- COLUMNA LATERAL: INFORMACIÓN DEL CLIENTE Y VENTA -->
-    <div class="col-lg-4">
-      <!-- CARD DE DATOS DEL CLIENTE -->
-      <div class="cliente-info-card">
-        <h5 class="mb-4" style="font-weight: 700; color: #333;">
-          <i class="fas fa-user-circle" style="color: #667eea;"></i> Datos del Cliente
-        </h5>
+                // Mostrar información completa del cliente
+                mostrarInformacionCliente(data);
 
-        <div class="mb-3">
-          <label class="form-label">👤 Nombres *</label>
-          {{ form.cliente_nombres|add_class:'form-control'|attr:'placeholder:Nombre del cliente' }}
-        </div>
+                alert('Cliente encontrado: ' + data.nombres + ' ' + data.apellidos);
+            } else {
+                alert('Cliente no encontrado. Use "Crear Cliente" para registrarlo.');
+                ocultarInformacionCliente();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error al buscar cliente');
+            ocultarInformacionCliente();
+        });
+});
 
-        <div class="mb-3">
-          <label class="form-label">📛 Apellidos *</label>
-          {{ form.cliente_apellidos|add_class:'form-control'|attr:'placeholder:Apellido del cliente' }}
-        </div>
+// Función para mostrar información del cliente
+function mostrarInformacionCliente(cliente) {
+    document.getElementById('cliente-nombres').textContent = cliente.nombres || '-';
+    document.getElementById('cliente-apellidos').textContent = cliente.apellidos || '-';
+    document.getElementById('cliente-documento-info').textContent = cliente.documento || '-';
+    document.getElementById('cliente-email').textContent = cliente.email || '-';
+    document.getElementById('cliente-telefono').textContent = cliente.telefono || '-';
+    document.getElementById('cliente-direccion').textContent = cliente.direccion || '-';
 
-        <div class="mb-3">
-          <label class="form-label">🆔 Documento/Cédula *</label>
-          {{ form.cliente_documento|add_class:'form-control'|attr:'placeholder:Ej: 0503410052' }}
-        </div>
+    document.getElementById('cliente-info').style.display = 'block';
+}
 
-        <div class="mb-3">
-          <label class="form-label">📧 Email</label>
-          {{ form.cliente_email|add_class:'form-control'|attr:'placeholder:correo@ejemplo.com' }}
-        </div>
+// Función para ocultar información del cliente
+function ocultarInformacionCliente() {
+    document.getElementById('cliente-info').style.display = 'none';
+}
 
-        <div class="mb-3">
-          <label class="form-label">📱 Teléfono</label>
-          {{ form.cliente_telefono|add_class:'form-control'|attr:'placeholder:Ej: 0968424768' }}
-        </div>
+// Event listener para cuando se cambia el cliente en el select
+document.addEventListener('DOMContentLoaded', function() {
+    const clienteSelect = document.querySelector('select[name="cliente"]');
+    if (clienteSelect) {
+        clienteSelect.addEventListener('change', function() {
+            const clienteId = this.value;
+            if (clienteId) {
+                // Hacer llamada AJAX para obtener información del cliente
+                fetch(`/api/clientes/${clienteId}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        mostrarInformacionCliente(data);
+                    })
+                    .catch(error => {
+                        console.error('Error al obtener información del cliente:', error);
+                        ocultarInformacionCliente();
+                    });
+            } else {
+                ocultarInformacionCliente();
+            }
+        });
+    }
+});
 
-        <div class="mb-3">
-          <label class="form-label">🏠 Dirección</label>
-          {{ form.cliente_direccion|add_class:'form-control'|attr:'placeholder:Calle y número del domicilio' }}
-        </div>
+// Simple in-memory cache for recent queries
+const searchCache = new Map();
+// Keep AbortController per datalist so we can cancel previous requests
+const controllers = new Map();
 
-        <!-- Botones de acción cliente -->
-        <div class="d-flex gap-2 mb-3" id="cliente_actions">
-          <button class="btn btn-success flex-fill" type="button" id="guardar_cliente">
-            <i class="fas fa-save"></i> Guardar
-          </button>
-          <button class="btn btn-secondary flex-fill" type="button" id="cancelar_cliente">
-            <i class="fas fa-times"></i> Cancelar
-          </button>
-        </div>
+// Debounce helper
+function debounce(func, wait) {
+  let timeout;
+  return function(...args) {
+    const context = this;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func.apply(context, args), wait);
+  };
+}
 
-        <!-- Campo cliente oculto -->
-        <input type="hidden" name="cliente" id="id_cliente" value="{{ form.cliente.value|default:'' }}">
-      </div>
+// Función para buscar productos
+function buscarProductos(query, datalistId, type, limit=10) {
+    if (query.length < 2) {
+        const datalist = document.getElementById(datalistId);
+        if (datalist) datalist.innerHTML = '';
+        return;
+    }
+  // Comprobar cache first
+  const cacheKey = `${type}:${query}:${limit}`;
+  if (searchCache.has(cacheKey)) {
+    renderProductsToDatalist(searchCache.get(cacheKey), datalistId, type);
+    return;
+  }
 
-      <!-- CARD DE INFORMACIÓN DE VENTA -->
-      <div class="form-card">
-        <div class="card-header">
-          <h5><i class="fas fa-receipt"></i> Información de la Venta</h5>
-        </div>
-        <div class="card-body" style="padding: 20px;">
-          <div class="mb-3">
-            <label class="form-label fw-bold">💼 Vendedor</label>
-            {{ form.vendedor|add_class:'form-control' }}
-            <small class="form-text text-muted">Seleccione el vendedor responsable</small>
-          </div>
+  // Cancel previous request if exists
+  if (controllers.has(datalistId)) {
+    controllers.get(datalistId).abort();
+  }
+  const controller = new AbortController();
+  controllers.set(datalistId, controller);
 
-          <div class="mb-3">
-            <label class="form-label fw-bold">💳 Forma de Pago</label>
-            {{ form.forma_pago|add_class:'form-control' }}
-            <small class="form-text text-muted">Método de pago utilizado</small>
-          </div>
+  fetch(`/api/v1/productos/buscar/?q=${encodeURIComponent(query)}&limit=${limit}`, { signal: controller.signal })
+        .then(response => response.json())
+        .then(data => {
+      // Guardar en cache
+      searchCache.set(cacheKey, data.productos);
+      const datalist = document.getElementById(datalistId);
+            if (!datalist) {
+                console.error('Datalist no encontrado:', datalistId);
+                return;
+            }
+      // Use DocumentFragment to minimize reflows
+      renderProductsToDatalist(data.productos, datalistId, type);
+        })
+        .catch(error => {
+      if (error.name === 'AbortError') return; // Request aborted on new keystroke
+      console.error('Error al buscar productos:', error);
+        });
+}
 
-          <div class="mb-3">
-            <label class="form-label fw-bold">🧮 Impuesto (%)</label>
-            {{ form.impuesto_porcentaje|add_class:'form-control'|attr:'placeholder:12' }}
-            <small class="form-text text-muted">Porcentaje de IVA u otro impuesto</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</form>
-<script src="/static/js/nota_form.js"></script>
+function renderProductsToDatalist(productos, datalistId, type) {
+  const datalist = document.getElementById(datalistId);
+  if (!datalist) return;
+  datalist.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  productos.forEach(producto => {
+    const option = document.createElement('option');
+    option.value = producto.nombre;
+    option.textContent = `${producto.nombre} - ${producto.precio}`;
+    option.dataset.producto = JSON.stringify(producto);
+    frag.appendChild(option);
+  });
+  datalist.appendChild(frag);
+}
+
+// Función para autocompletar campos cuando se selecciona un producto
+function autocompletarProducto(input, productoData, type) {
+    const row = input.closest('tr');
+    const codigoInput = row.querySelector('.producto-codigo');
+    const descripcionInput = row.querySelector('.producto-descripcion');
+    const precioInput = row.querySelector('.producto-precio');
+
+    if (codigoInput && descripcionInput && precioInput) {
+        // Siempre poner código
+        codigoInput.value = productoData.codigo;
+        // Descripción con specs si es laptop
+        let descripcion = productoData.nombre;
+        if (productoData.categoria === 'laptop') {
+            let specs = [];
+            if (productoData.almacenamiento) specs.push(productoData.almacenamiento);
+            if (productoData.ram) specs.push(productoData.ram);
+            if (specs.length) descripcion += ' (' + specs.join(', ') + ')';
+        }
+        descripcionInput.value = descripcion;
+        precioInput.value = productoData.precio;
+    }
+}
+
+// Agregar event listeners a los campos de código
+document.addEventListener('DOMContentLoaded', function() {
+    // Crear datalists para cada input de código y descripción
+    document.querySelectorAll('.producto-codigo').forEach((input, index) => {
+        const datalistId = `productos-codigo-${index + 1}`;
+        
+        // Crear el datalist si no existe
+        let datalist = document.getElementById(datalistId);
+        if (!datalist) {
+            datalist = document.createElement('datalist');
+            datalist.id = datalistId;
+            input.parentNode.appendChild(datalist);
+        }
+        
+        input.setAttribute('list', datalistId);
+
+        // Evento para buscar mientras se escribe (con debounce)
+        const debouncedBuscar = debounce(function() {
+          buscarProductos(this.value, datalistId, 'codigo', 10);
+        }, 250);
+        input.addEventListener('input', debouncedBuscar);
+
+        // Función para autocompletar
+        const autocompletar = function() {
+            const datalist = document.getElementById(datalistId);
+            if (!datalist) return;
+            
+            const selectedOption = Array.from(datalist.options).find(option => option.value === this.value);
+            if (selectedOption && selectedOption.dataset.producto) {
+                const productoData = JSON.parse(selectedOption.dataset.producto);
+                autocompletarProducto(this, productoData, 'codigo');
+            }
+        };
+
+        // Evento para autocompletar cuando se selecciona o pierde el foco
+        input.addEventListener('change', autocompletar);
+        input.addEventListener('blur', autocompletar);
+    });
+
+    // Agregar event listeners a los campos de descripción
+    document.querySelectorAll('.producto-descripcion').forEach((input, index) => {
+        const datalistId = `productos-descripcion-${index + 1}`;
+        
+        // Crear el datalist si no existe
+        let datalist = document.getElementById(datalistId);
+        if (!datalist) {
+            datalist = document.createElement('datalist');
+            datalist.id = datalistId;
+            input.parentNode.appendChild(datalist);
+        }
+        
+        input.setAttribute('list', datalistId);
+
+        // Evento para buscar mientras se escribe
+        const debouncedBuscarDesc = debounce(function() {
+          buscarProductos(this.value, datalistId, 'descripcion', 10);
+        }, 250);
+        input.addEventListener('input', debouncedBuscarDesc);
+
+        // Función para autocompletar
+        const autocompletar = function() {
+            const datalist = document.getElementById(datalistId);
+            if (!datalist) return;
+            
+            const selectedOption = Array.from(datalist.options).find(option => option.value === this.value);
+            if (selectedOption && selectedOption.dataset.producto) {
+                const productoData = JSON.parse(selectedOption.dataset.producto);
+                autocompletarProducto(this, productoData, 'descripcion');
+            }
+        };
+
+        // Evento para autocompletar cuando se selecciona o pierde el foco
+        input.addEventListener('change', autocompletar);
+        input.addEventListener('blur', autocompletar);
+    });
+});
+
+// Función para validar el formulario antes de enviar
+function validarFormulario() {
+    // Verificar que se haya seleccionado un cliente
+    const clienteSelect = document.querySelector('select[name="cliente"]');
+    if (!clienteSelect || !clienteSelect.value) {
+        alert('Por favor, seleccione un cliente');
+        clienteSelect.focus();
+        return false;
+    }
+
+    // Verificar que haya al menos un item con descripción y precio
+    const itemRows = document.querySelectorAll('tbody tr');
+    let hasValidItem = false;
+
+    itemRows.forEach(row => {
+        const descripcion = row.querySelector('.producto-descripcion').value.trim();
+        const precio = row.querySelector('.producto-precio').value.trim();
+
+        if (descripcion && precio && parseFloat(precio) > 0) {
+            hasValidItem = true;
+        }
+    });
+
+    if (!hasValidItem) {
+        alert('Por favor, agregue al menos un producto con descripción y precio válido');
+        return false;
+    }
+
+    return true;
+}
+</script>
 {% endblock %}
