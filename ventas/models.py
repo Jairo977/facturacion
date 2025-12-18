@@ -20,6 +20,14 @@ class Cliente(models.Model):
     def __str__(self):
         return f"{self.nombres} {self.apellidos}".strip()
 
+    def save(self, *args, **kwargs):
+        # Convertir nombres y apellidos a mayúsculas antes de guardar
+        if self.nombres:
+            self.nombres = self.nombres.upper()
+        if self.apellidos:
+            self.apellidos = self.apellidos.upper()
+        super().save(*args, **kwargs)
+
 
 class Producto(models.Model):
     TIPO_CHOICES = [
