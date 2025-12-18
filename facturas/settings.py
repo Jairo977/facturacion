@@ -59,6 +59,19 @@ DATABASES = {
     }
 }
 
+# Si estamos en producción (DEBUG=False), usar PostgreSQL
+if not DEBUG:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'facturas',
+            'USER': 'facturas_user',
+            'PASSWORD': '1997',
+            'HOST': 'localhost',
+            'PORT': '5432',
+        }
+    }
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
