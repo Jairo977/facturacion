@@ -216,22 +216,7 @@ def nota_create(request, pk=None):
                     valid_items.append(item_form)
 
         if form.is_valid() and formset_valid and len(valid_items) > 0:
-            # Verificar si necesitamos crear un nuevo cliente
-            cliente = form.cleaned_data.get('cliente')
-            if not cliente and form.cleaned_data.get('cliente_nombres'):
-                # Crear nuevo cliente
-                cliente = Cliente.objects.create(
-                    nombres=form.cleaned_data['cliente_nombres'],
-                    apellidos=form.cleaned_data['cliente_apellidos'],
-                    documento=form.cleaned_data['cliente_documento'],
-                    email=form.cleaned_data.get('cliente_email', ''),
-                    telefono=form.cleaned_data.get('cliente_telefono', ''),
-                    direccion=form.cleaned_data.get('cliente_direccion', '')
-                )
-                # Asignar el cliente creado
-                form.instance.cliente = cliente
-
-            # Guardar la nota
+            # Guardar la nota primero
             nota = form.save()
 
             # Procesar los items válidos
@@ -249,11 +234,11 @@ def nota_create(request, pk=None):
             messages.success(request, f'Nota {"actualizada" if instance else "creada"} exitosamente')
             return redirect('nota_detail', pk=nota.pk)
         elif len(valid_items) == 0:
-            messages.warning(request, '⚠️ Debe agregar al menos un artículo a la nota de venta. Complete los campos de Descripción y Precio Unitario.')
+            messages.error(request, 'Debe agregar al menos un item válido (con descripción y precio) a la nota de venta')
         else:
             # Mostrar errores del formset si existen
             if not formset_valid:
-                messages.error(request, 'Hay errores en los artículos. Verifique los datos ingresados.')
+                messages.error(request, 'Hay errores en los items. Verifique los datos ingresados.')
     else:
         form = NotaVentaForm(instance=instance)
         if instance:

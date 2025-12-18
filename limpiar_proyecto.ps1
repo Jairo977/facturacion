@@ -9,18 +9,6 @@ Remove-Item -Path "pdf_*.pdf", "test_pdf*.pdf" -Force -ErrorAction SilentlyConti
 Write-Host "Eliminando archivos Python temporales..."
 Get-ChildItem -Path . -Include "__pycache__", "*.pyc", "*.pyo" -Recurse -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
-# Eliminar archivos de test
-Write-Host "Eliminando archivos de test..."
-Remove-Item -Path "test_*.py", "*/tests.py" -Force -ErrorAction SilentlyContinue
-
-# Eliminar archivos ZIP y comprimidos
-Write-Host "Eliminando archivos ZIP y comprimidos..."
-Remove-Item -Path "*.zip", "*.rar", "*.7z", "*.tar.gz" -Force -ErrorAction SilentlyContinue
-
-# Eliminar archivos temporales adicionales
-Write-Host "Eliminando archivos temporales adicionales..."
-Remove-Item -Path "*.out", "nohup.out", "*REPORT*.md", "*report*.md" -Force -ErrorAction SilentlyContinue
-
 # Limpiar logs grandes
 Write-Host "Verificando logs..."
 $logFile = "logs\django.log"
@@ -36,7 +24,7 @@ if (Test-Path $logFile) {
 
 # Eliminar archivos temporales de editors
 Write-Host "Eliminando archivos temporales de editores..."
-Remove-Item -Path "*.tmp", "*.bak", "*.backup", "*~", "*.swp", "*.swo", ".DS_Store", "Thumbs.db" -Force -ErrorAction SilentlyContinue
+Remove-Item -Path "*.tmp", "*.bak", "*.backup", "*~" -Force -ErrorAction SilentlyContinue
 
 Write-Host "`n✅ Proyecto limpiado exitosamente!`n" -ForegroundColor Green
 
