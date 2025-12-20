@@ -113,19 +113,19 @@
     // Try immediate replace (in case DOM is ready), then also on DOMContentLoaded and a short timeout
     try {
       if (window.lucide) {
-        lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 });
+        lucide.replace({ 'stroke-width': 1.5, 'width': 16, 'height': 16 });
       }
     } catch (e) {}
 
     document.addEventListener('DOMContentLoaded', function () {
       if (window.lucide) {
-        lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 });
+        lucide.replace({ 'stroke-width': 1.5, 'width': 16, 'height': 16 });
       }
     });
     // Fallback: run again after 500ms in case dynamic content was inserted
     setTimeout(function () {
       if (window.lucide) {
-        try { lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 }); } catch (e) {}
+        try { lucide.replace({ 'stroke-width': 1.5, 'width': 16, 'height': 16 }); } catch (e) {}
       }
     }, 500);
   </script>
@@ -135,7 +135,7 @@
   <script>
     function ensureLucideReplace() {
       if (window.lucide) {
-        try { lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 }); } catch (e) {}
+        try { lucide.replace({ 'stroke-width': 1.5, 'width': 16, 'height': 16 }); } catch (e) {}
         return true;
       }
       return false;
