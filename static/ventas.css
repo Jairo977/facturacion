@@ -704,49 +704,54 @@ body::before {
 }
 
 /* Lucide icons: make SVGs align with text and provide size helpers */
-/* Global Lucide sizing: make inline SVG icons behave like text and clamp sizes */
+/* Global Lucide sizing: use sensible pixel sizes so icons don't scale with font-size */
 svg.lucide, svg[data-lucide], .lucide-inline, .lucide {
-  width: 1em !important;
-  height: 1em !important;
-  max-width: 1.25em !important;
-  max-height: 1.25em !important;
+  width: 16px !important;
+  height: 16px !important;
+  max-width: none !important;
+  max-height: none !important;
   vertical-align: middle;
   display: inline-block;
   fill: none;
   stroke: currentColor;
 }
 
-svg.lucide.lucide-lg, svg[data-lucide].lucide-lg {
-  width: 1.25em !important;
-  height: 1.25em !important;
-  max-width: 1.5em !important;
-  max-height: 1.5em !important;
+/* Size modifiers */
+svg.lucide.lucide-lg, svg[data-lucide].lucide-lg, .lucide-lg {
+  width: 20px !important;
+  height: 20px !important;
 }
 
-svg.lucide.lucide-sm, svg[data-lucide].lucide-sm {
-  width: 0.9em !important;
-  height: 0.9em !important;
+svg.lucide.lucide-sm, svg[data-lucide].lucide-sm, .lucide-sm {
+  width: 14px !important;
+  height: 14px !important;
 }
 
 /* Buttons and alerts should keep icons small */
 .btn .lucide, .btn svg, .messages-container .alert svg, .btn i svg {
-  width: 1em !important;
-  height: 1em !important;
+  width: 14px !important;
+  height: 14px !important;
 }
 
 /* Ensure stat icons and other larger areas keep controlled sizes */
 .stat-icon svg {
-  width: 1.5em !important;
-  height: 1.5em !important;
+  width: 28px !important;
+  height: 28px !important;
 }
 
-/* Make sure header icons don't blow up */
+/* Make sure header icons are a bit larger but bounded */
 .page-header svg, .header-actions svg {
-  width: 1.2em !important;
-  height: 1.2em !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Form-specific and cards: ensure consistent small icons */
+.form-card svg, .cliente-search-card svg, .cliente-info-card svg, .table svg {
+  width: 16px !important;
+  height: 16px !important;
 }
 
 /* small helpers */
-.lucide-compact { width: 0.85em !important; height: 0.85em !important; }
+.lucide-compact { width: 12px !important; height: 12px !important; }
 
 
