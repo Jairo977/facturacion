@@ -702,3 +702,34 @@ body::before {
     min-width: 200px !important;
   }
 }
+
+/* Lucide icons: make SVGs align with text and provide size helpers */
+svg.lucide, svg[data-lucide] {
+  width: 1em !important;
+  height: 1em !important;
+  vertical-align: middle;
+  display: inline-block;
+  fill: none;
+  stroke: currentColor;
+}
+
+svg.lucide.lucide-lg, svg[data-lucide].lucide-lg {
+  width: 1.25em !important;
+  height: 1.25em !important;
+}
+
+svg.lucide.lucide-sm, svg[data-lucide].lucide-sm {
+  width: 0.9em !important;
+  height: 0.9em !important;
+}
+
+/* Ensure stat icons and alert messages scale nicely */
+.stat-icon svg {
+  width: 1.5em !important;
+  height: 1.5em !important;
+}
+
+.messages-container .alert svg, .btn i svg {
+  margin-right: 8px;
+}
+
