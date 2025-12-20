@@ -314,17 +314,17 @@
         </h5>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="user"></i> Nombres *</label>
+          <label class="form-label"><i data-lucide="user"></i> Nombres <span class="text-danger" aria-hidden="true"><i data-lucide="asterisk" class="lucide-sm"></i></span><span class="visually-hidden"> (obligatorio)</span></label>
           {{ form.cliente_nombres|add_class:'form-control'|attr:'placeholder:Nombre del cliente'|attr:'readonly:readonly' }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="user"></i> Apellidos *</label>
+          <label class="form-label"><i data-lucide="user"></i> Apellidos <span class="text-danger" aria-hidden="true"><i data-lucide="asterisk" class="lucide-sm"></i></span><span class="visually-hidden"> (obligatorio)</span></label>
           {{ form.cliente_apellidos|add_class:'form-control'|attr:'placeholder:Apellido del cliente'|attr:'readonly:readonly' }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="file-text"></i> Documento/Cédula *</label>
+          <label class="form-label"><i data-lucide="file-text"></i> Documento/Cédula <span class="text-danger" aria-hidden="true"><i data-lucide="asterisk" class="lucide-sm"></i></span><span class="visually-hidden"> (obligatorio)</span></label>
           {{ form.cliente_documento|add_class:'form-control'|attr:'placeholder:Ej: 0503410052'|attr:'readonly:readonly' }}
         </div>
 
