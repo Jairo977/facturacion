@@ -20,7 +20,7 @@ function debounce(func, wait) {
 
 // Función para buscar productos
 function buscarProductos(query, datalistId, type, limit=10) {
-    log('🔍 Buscando productos:', { query, datalistId, type, limit });
+    log('Buscando productos:', { query, datalistId, type, limit });
     
     if (query.length < 2) {
         const datalist = document.getElementById(datalistId);
@@ -30,14 +30,13 @@ function buscarProductos(query, datalistId, type, limit=10) {
   
     const cacheKey = `${type}:${query}:${limit}`;
     if (searchCache.has(cacheKey)) {
-        log('✅ Usando cache para:', cacheKey);
+        log('Usando cache para:', cacheKey);
         renderProductsToDatalist(searchCache.get(cacheKey), datalistId, type);
         return;
     }
 
     if (controllers.has(datalistId)) {
-        log('🛑 Cancelando petición anterior para:', datalistId);
-        controllers.get(datalistId).abort();
+        log('Cancelando petición anterior para:', datalistId);
     }
     
     const controller = new AbortController();
@@ -51,7 +50,7 @@ function buscarProductos(query, datalistId, type, limit=10) {
             return response.json();
         })
         .then(data => {
-            log('✅ Productos encontrados:', data.productos ? data.productos.length : 0);
+            log('Productos encontrados:', data.productos ? data.productos.length : 0);
             searchCache.set(cacheKey, data.productos);
             renderProductsToDatalist(data.productos, datalistId, type);
         })
@@ -108,7 +107,7 @@ function autocompletarProducto(input, productoData, type) {
 
 // Configurar autocomplete para un input de producto
 function configurarProductoInput(input) {
-    // ✅ Evitar duplicar listeners
+    // Evitar duplicar listeners
     if (input.dataset.configured === 'true') return;
     input.dataset.configured = 'true';
     
@@ -197,7 +196,7 @@ function bloquearCamposCliente(bloquear) {
 
 // Función para crear un nuevo cliente
 function crearCliente() {
-    log('👤 Creando nuevo cliente...');
+    log('Creando nuevo cliente...');
     
     const clienteData = {
         nombres: document.querySelector('input[name="cliente_nombres"]').value.trim(),
@@ -212,14 +211,14 @@ function crearCliente() {
     if (!clienteData.nombres || !clienteData.apellidos || !clienteData.documento) {
         mostrarMensajeCliente('danger', 
             'Los campos Nombres, Apellidos y Documento son obligatorios.', 
-            '<i class="fas fa-exclamation-triangle"></i>');
+            '<i data-lucide="alert-triangle"></i>');
         return;
     }
     
     // Mostrar loading
     const guardarBtn = document.getElementById('guardar_cliente');
     if (guardarBtn) {
-        guardarBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+        guardarBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Guardando...';
         guardarBtn.disabled = true;
     }
     
@@ -236,7 +235,7 @@ function crearCliente() {
         return response.json();
     })
     .then(data => {
-        log('✅ Cliente creado:', data);
+        log('Cliente creado:', data);
         
         // Actualizar campo cliente oculto
         document.getElementById('id_cliente').value = data.id;
@@ -246,8 +245,8 @@ function crearCliente() {
         
         // Mostrar mensaje de éxito
         mostrarMensajeCliente('success', 
-            `✓ Cliente <strong>${data.nombres} ${data.apellidos}</strong> creado exitosamente.`, 
-            '<i class="fas fa-check-circle"></i>');
+            `Cliente <strong>${data.nombres} ${data.apellidos}</strong> creado exitosamente.`, 
+            '<i data-lucide="check-circle"></i>');
         
         // Ocultar botones de acción
         mostrarBotonesCliente(false);
@@ -261,12 +260,13 @@ function crearCliente() {
         logError('Error al crear cliente:', error);
         mostrarMensajeCliente('danger', 
             `Error al crear cliente: ${error.message}`, 
-            '<i class="fas fa-exclamation-circle"></i>');
+            '<i data-lucide="alert-circle"></i>');
     })
     .finally(() => {
         // Restaurar botón
         if (guardarBtn) {
-            guardarBtn.innerHTML = '<i class="fas fa-save"></i> Guardar';
+            guardarBtn.innerHTML = '<i data-lucide="save"></i> Guardar';
+            if (window.lucide) lucide.replace();
             guardarBtn.disabled = false;
         }
     });
@@ -277,6 +277,10 @@ function mostrarMensajeCliente(tipo, mensaje, icono = '') {
     if (!elementos.clienteMensaje) return;
     elementos.clienteMensaje.className = `alert alert-${tipo} d-block`;
     elementos.clienteMensaje.innerHTML = `${icono} ${mensaje}`;
+    // Re-render Lucide icons for dynamically inserted content
+    if (window.lucide) {
+        lucide.replace();
+    }
     if (tipo === 'success') {
         setTimeout(() => {
             elementos.clienteMensaje.classList.add('d-none');
@@ -309,17 +313,17 @@ function limpiarCamposCliente() {
 
 // Función para buscar cliente por documento
 function buscarClientePorDocumento(documento) {
-    log('🔍 Iniciando búsqueda de cliente:', documento);
+    log('Iniciando búsqueda de cliente:', documento);
     
     if (!documento.trim()) {
-        mostrarMensajeCliente('warning', 'Por favor, ingrese un documento para buscar.', '<i class="fas fa-exclamation-triangle"></i>');
+        mostrarMensajeCliente('warning', 'Por favor, ingrese un documento para buscar.', '<i data-lucide="alert-triangle"></i>');
         return;
     }
 
     ocultarMensajeCliente();
     
     if (elementos.buscarClienteBtn) {
-        elementos.buscarClienteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Buscando...';
+        elementos.buscarClienteBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Buscando...';
         elementos.buscarClienteBtn.disabled = true;
     }
 
@@ -345,13 +349,13 @@ function buscarClientePorDocumento(documento) {
                 bloquearCamposCliente(true);
 
                 mostrarMensajeCliente('success',
-                    `✓ Cliente encontrado: <strong>${cliente.nombres} ${cliente.apellidos}</strong>`,
-                    '<i class="fas fa-check-circle"></i>');
+                    `Cliente encontrado: <strong>${cliente.nombres} ${cliente.apellidos}</strong>`,
+                    '<i data-lucide="check-circle"></i>');
                 mostrarBotonesCliente(false); // No mostrar botones para cliente existente
             } else {
                 mostrarMensajeCliente('info',
                     'Cliente no encontrado. Complete los datos para crear uno nuevo.',
-                    '<i class="fas fa-info-circle"></i>');
+                    '<i data-lucide="info"></i>');
                 limpiarCamposCliente();
                 mostrarBotonesCliente(true);
             }
@@ -360,11 +364,12 @@ function buscarClientePorDocumento(documento) {
             logError('Error al buscar cliente:', error);
             mostrarMensajeCliente('danger',
                 `Error: ${error.message}`,
-                '<i class="fas fa-exclamation-circle"></i>');
+                '<i data-lucide="alert-circle"></i>');
         })
         .finally(() => {
             if (elementos.buscarClienteBtn) {
-                elementos.buscarClienteBtn.innerHTML = '<i class="fas fa-search"></i> Buscar';
+                elementos.buscarClienteBtn.innerHTML = '<i data-lucide="search"></i> Buscar';
+                if (window.lucide) lucide.replace();
                 elementos.buscarClienteBtn.disabled = false;
             }
         });
@@ -372,7 +377,7 @@ function buscarClientePorDocumento(documento) {
 
 // Configurar event listeners
 function configurarEventListeners() {
-    log('🔧 Configurando event listeners...');
+    log('Configurando event listeners...');
     
     elementos.buscarClienteBtn = document.getElementById('buscar_cliente');
     elementos.buscarDocumentoInput = document.getElementById('buscar_documento');
@@ -415,7 +420,7 @@ function configurarEventListeners() {
             bloquearCamposCliente(false);
             mostrarMensajeCliente('info', 
                 'Complete los datos del nuevo cliente y haga clic en "Guardar".', 
-                '<i class="fas fa-user-plus"></i>');
+                '<i data-lucide="user-plus"></i>');
             mostrarBotonesCliente(true);
             
             // Limpiar campo de búsqueda
@@ -442,7 +447,7 @@ function configurarEventListeners() {
             limpiarCamposCliente();
             mostrarMensajeCliente('info', 
                 'Operación cancelada. Busque un cliente existente o cree uno nuevo.', 
-                '<i class="fas fa-times"></i>');
+                '<i data-lucide="x"></i>');
             mostrarBotonesCliente(false);
         });
     }
@@ -467,7 +472,7 @@ function configurarEventListeners() {
 
 // Función para validar el formulario antes de enviar
 function validarFormulario() {
-    log('📋 Validando formulario...');
+    log('Validando formulario...');
     
     // Verificar que haya al menos un item válido
     const filas = document.querySelectorAll('table tbody tr');
@@ -484,10 +489,10 @@ function validarFormulario() {
         }
     }
     
-    log(`📊 Items válidos encontrados: ${itemsValidos}`);
+    log(`Items válidos encontrados: ${itemsValidos}`);
     
     if (itemsValidos === 0) {
-        alert('⚠️ Debe agregar al menos un artículo a la nota.\n\nComplete:\n✓ Descripción del producto\n✓ Precio unitario (mayor a 0)');
+        alert('Debe agregar al menos un artículo a la nota.\n\nComplete:\n- Descripción del producto\n- Precio unitario (mayor a 0)');
         return false;
     }
     
@@ -496,7 +501,7 @@ function validarFormulario() {
 
 // Función para agregar un nuevo item dinámicamente
 function agregarItem() {
-    log('➕ Agregando nuevo item...');
+    log('Agregando nuevo item...');
     
     const tbody = document.getElementById('items-tbody');
     const formsetTotalForms = document.getElementById('id_form-TOTAL_FORMS');
@@ -535,6 +540,7 @@ function agregarItem() {
     });
     
     tbody.appendChild(newRow);
+    if (window.lucide) lucide.replace();
     formsetTotalForms.value = currentIndex + 1;
     
     // Configurar productos para los nuevos inputs
@@ -549,12 +555,12 @@ function agregarItem() {
         });
     }
     
-    log(`✅ Item agregado. Total: ${formsetTotalForms.value}`);
+    log(`Item agregado. Total: ${formsetTotalForms.value}`);
 }
 
 // Función para eliminar un item
 function eliminarItem(row) {
-    log('🗑️ Eliminando item...');
+    log('Eliminando item...');
     
     const deleteCheckbox = row.querySelector('input[type="checkbox"][name*="DELETE"]');
     
