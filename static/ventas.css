@@ -704,9 +704,12 @@ body::before {
 }
 
 /* Lucide icons: make SVGs align with text and provide size helpers */
-svg.lucide, svg[data-lucide] {
+/* Global Lucide sizing: make inline SVG icons behave like text and clamp sizes */
+svg.lucide, svg[data-lucide], .lucide-inline, .lucide {
   width: 1em !important;
   height: 1em !important;
+  max-width: 1.25em !important;
+  max-height: 1.25em !important;
   vertical-align: middle;
   display: inline-block;
   fill: none;
@@ -716,6 +719,8 @@ svg.lucide, svg[data-lucide] {
 svg.lucide.lucide-lg, svg[data-lucide].lucide-lg {
   width: 1.25em !important;
   height: 1.25em !important;
+  max-width: 1.5em !important;
+  max-height: 1.5em !important;
 }
 
 svg.lucide.lucide-sm, svg[data-lucide].lucide-sm {
@@ -723,13 +728,25 @@ svg.lucide.lucide-sm, svg[data-lucide].lucide-sm {
   height: 0.9em !important;
 }
 
-/* Ensure stat icons and alert messages scale nicely */
+/* Buttons and alerts should keep icons small */
+.btn .lucide, .btn svg, .messages-container .alert svg, .btn i svg {
+  width: 1em !important;
+  height: 1em !important;
+}
+
+/* Ensure stat icons and other larger areas keep controlled sizes */
 .stat-icon svg {
   width: 1.5em !important;
   height: 1.5em !important;
 }
 
-.messages-container .alert svg, .btn i svg {
-  margin-right: 8px;
+/* Make sure header icons don't blow up */
+.page-header svg, .header-actions svg {
+  width: 1.2em !important;
+  height: 1.2em !important;
 }
+
+/* small helpers */
+.lucide-compact { width: 0.85em !important; height: 0.85em !important; }
+
 
