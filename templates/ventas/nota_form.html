@@ -180,7 +180,7 @@
   <!-- SECCIÓN DE BÚSQUEDA Y CREACIÓN DE CLIENTE - DESTACADA -->
   <div class="cliente-search-card">
     <h3>
-      <i data-lucide="search"></i>
+      <svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       Información del Cliente
     </h3>
     
@@ -189,29 +189,29 @@
     
     <!-- Búsqueda de cliente -->
     <div class="mb-2">
-      <label class="form-label text-white fw-bold"><i data-lucide="search"></i> Buscar Cliente Existente</label>
+      <label class="form-label text-white fw-bold"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Buscar Cliente Existente</label>
       <div class="input-group">
         <input type="text" id="buscar_documento" class="form-control" 
                placeholder="Ej: 0503410052 (Ingrese su número de cédula)" 
                aria-label="Buscar cliente por documento">
         <button class="btn btn-light" type="button" id="buscar_cliente">
-          <i data-lucide="search"></i> Buscar
+          <svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Buscar
         </button>
       </div>
-      <div class="search-hint"><i data-lucide="lightbulb"></i> Busque un cliente existente usando su número de cédula o documento</div>
+      <div class="search-hint"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 18h6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M10 10a4 4 0 1 1 4 0c0 2-1 3-1 4h-2c0-1-1-2-1-4z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Busque un cliente existente usando su número de cédula o documento</div>
     </div>
     
     <!-- Botón para crear cliente nuevo -->
     <div class="mt-3">
       <button class="btn btn-criar-cliente w-100" type="button" id="crear_cliente">
-        <i data-lucide="user-plus"></i> Crear Cliente Nuevo
+        <svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 8v6" stroke="currentColor" stroke-width="1.5"/><path d="M22 11h-6" stroke="currentColor" stroke-width="1.5"/></svg> Crear Cliente Nuevo
       </button>
     </div>
   </div>
 
   {% if form.errors %}
   <div class="alert alert-danger" role="alert">
-    <h5><i data-lucide="alert-circle"></i> Errores en el formulario:</h5>
+    <h5><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg> Errores en el formulario:</h5>
     <ul>
       {% for field, errors in form.errors.items %}
       <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
@@ -222,7 +222,7 @@
   
   {% if formset.non_form_errors %}
   <div class="alert alert-danger" role="alert">
-    <h5><i data-lucide="alert-circle"></i> Errores en los items:</h5>
+    <h5><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg> Errores en los items:</h5>
     <ul>
     {% for error in formset.non_form_errors %}
       <li>{{ error }}</li>
@@ -235,12 +235,12 @@
     <div class="col-lg-8 mb-4">
       <div class="form-card">
         <div class="card-header">
-          <h5><i data-lucide="list"></i> Artículos de la Nota</h5>
+          <h5><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="3" cy="12" r="1" fill="currentColor"/><circle cx="3" cy="18" r="1" fill="currentColor"/></svg> Artículos de la Nota</h5>
         </div>
         <div class="card-body" style="padding: 25px;">
           <!-- Observaciones -->
           <div class="mb-4">
-            <label class="form-label fw-bold"><i data-lucide="edit-2"></i> Observaciones (opcional)</label>
+            <label class="form-label fw-bold"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11 4l9 9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 11V21H3v-6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Observaciones (opcional)</label>
             {{ form.observaciones|add_class:'form-control'|attr:'placeholder:Agregue alguna nota o comentario sobre la venta...'|attr:'rows:3' }}
           </div>
 
@@ -278,7 +278,7 @@
                   </td>
                   <td>
                     <button type="button" class="btn btn-sm btn-danger eliminar-item" title="Eliminar artículo">
-                      <i data-lucide="trash-2"></i>
+                      <svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
                     </button>
                   </td>
                 </tr>
@@ -290,14 +290,14 @@
           <!-- Botón para agregar item -->
           <div class="mt-3 mb-4">
             <button type="button" class="btn btn-outline-success btn-sm" id="agregar-item">
-              <i data-lucide="plus-circle"></i> Agregar Artículo
+              <svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Agregar Artículo
             </button>
           </div>
 
           <!-- Botón enviar -->
           <div class="mt-4 d-flex gap-2">
             <button class="btn btn-primary px-5" type="submit" onclick="return validarFormulario()">
-              <i data-lucide="check-circle"></i> {% if nota %}Actualizar Nota{% else %}Emitir Nota{% endif %}
+              <svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> {% if nota %}Actualizar Nota{% else %}Emitir Nota{% endif %}
             </button>
             {% if nota %}<a class="btn btn-secondary px-5" href="{% url 'nota_detail' nota.pk %}">Cancelar</a>{% endif %}
           </div>
@@ -310,31 +310,31 @@
       <!-- CARD DE DATOS DEL CLIENTE -->
       <div class="cliente-info-card">
         <h5 class="mb-4" style="font-weight: 700; color: #333;">
-          <i data-lucide="user" style="color: #667eea;"></i> Datos del Cliente
+          <svg class="lucide lucide-sm" viewBox="0 0 24 24" style="color: #667eea;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> Datos del Cliente
         </h5>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="user"></i> Nombres <span class="text-danger" aria-hidden="true"><i data-lucide="asterisk" class="lucide-sm"></i></span><span class="visually-hidden"> (obligatorio)</span></label>
+          <label class="form-label"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> Nombres <span class="text-danger" aria-hidden="true"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2v20M2 12h20M4.5 4.5l15 15M19.5 4.5l-15 15" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="visually-hidden"> (obligatorio)</span></label>
           {{ form.cliente_nombres|add_class:'form-control'|attr:'placeholder:Nombre del cliente'|attr:'readonly:readonly' }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="user"></i> Apellidos <span class="text-danger" aria-hidden="true"><i data-lucide="asterisk" class="lucide-sm"></i></span><span class="visually-hidden"> (obligatorio)</span></label>
+          <label class="form-label"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> Apellidos <span class="text-danger" aria-hidden="true"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2v20M2 12h20M4.5 4.5l15 15M19.5 4.5l-15 15" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="visually-hidden"> (obligatorio)</span></label>
           {{ form.cliente_apellidos|add_class:'form-control'|attr:'placeholder:Apellido del cliente'|attr:'readonly:readonly' }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="file-text"></i> Documento/Cédula <span class="text-danger" aria-hidden="true"><i data-lucide="asterisk" class="lucide-sm"></i></span><span class="visually-hidden"> (obligatorio)</span></label>
+          <label class="form-label"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> Documento/Cédula <span class="text-danger" aria-hidden="true"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2v20M2 12h20M4.5 4.5l15 15M19.5 4.5l-15 15" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="visually-hidden"> (obligatorio)</span></label>
           {{ form.cliente_documento|add_class:'form-control'|attr:'placeholder:Ej: 0503410052'|attr:'readonly:readonly' }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="mail"></i> Email</label>
+          <label class="form-label"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> Email</label>
           {{ form.cliente_email|add_class:'form-control'|attr:'placeholder:correo@ejemplo.com'|attr:'readonly:readonly' }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label"><i data-lucide="phone"></i> Teléfono</label>
+          <label class="form-label"><svg class="lucide lucide-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12 1.12.44 2.21.93 3.2a2 2 0 0 1-.45 2.11L9.91 11.09a14.05 14.05 0 0 0 4 4l1.34-1.34a2 2 0 0 1 2.11-.45c.99.49 2.08.81 3.2.93A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> Teléfono</label>
           {{ form.cliente_telefono|add_class:'form-control'|attr:'placeholder:Ej: 0968424768'|attr:'readonly:readonly' }}
         </div>
 
