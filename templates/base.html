@@ -110,11 +110,24 @@
     import * as lucideModule from 'https://cdn.jsdelivr.net/npm/lucide@0.274.0/dist/lucide.esm.js';
     window.lucide = lucideModule.default || lucideModule;
 
+    // Try immediate replace (in case DOM is ready), then also on DOMContentLoaded and a short timeout
+    try {
+      if (window.lucide) {
+        lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 });
+      }
+    } catch (e) {}
+
     document.addEventListener('DOMContentLoaded', function () {
       if (window.lucide) {
         lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 });
       }
     });
+    // Fallback: run again after 500ms in case dynamic content was inserted
+    setTimeout(function () {
+      if (window.lucide) {
+        try { lucide.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 }); } catch (e) {}
+      }
+    }, 500);
   </script>
   <!-- UMD fallback for older browsers that don't support module -->
   <script nomodule src="https://cdn.jsdelivr.net/npm/lucide@0.274.0/dist/lucide.js"></script>
