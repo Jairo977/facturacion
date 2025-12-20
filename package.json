@@ -1,0 +1,24 @@
+{
+  "name": "facturas",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "soporte@192.168.100.50:/home/soporte/Facturas"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "lucide": "^0.562.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

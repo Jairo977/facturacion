@@ -85,6 +85,12 @@ deploy.log
 backup/
 *.tar.gz
 
+# Node
+node_modules/
+
+# Build outputs
+static/dist/
+
 # OS
 Thumbs.db
 ehthumbs.db
