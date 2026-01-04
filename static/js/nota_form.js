@@ -317,8 +317,7 @@ function limpiarCamposCliente() {
     const idCliente = document.getElementById('id_cliente');
     if (idCliente) idCliente.value = '';
     
-    // Bloquear campos después de limpiar
-    bloquearCamposCliente(true);
+    // Nota: Ya no bloqueamos automáticamente aquí, se hace en el contexto apropiado
 }
 
 // Función para buscar cliente por documento
@@ -367,6 +366,8 @@ function buscarClientePorDocumento(documento) {
                     'Cliente no encontrado. Complete los datos para crear uno nuevo.',
                     '<i data-lucide="info"></i>');
                 limpiarCamposCliente();
+                // Desbloquear campos para crear cliente nuevo
+                bloquearCamposCliente(false);
                 mostrarBotonesCliente(true);
             }
         })
