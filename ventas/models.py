@@ -191,8 +191,12 @@ class NotaVenta(models.Model):
 
 class NotaItem(models.Model):
     nota = models.ForeignKey(NotaVenta, on_delete=models.CASCADE, related_name="items")
+    producto = models.ForeignKey(Producto, on_delete=models.SET_NULL, null=True, blank=True, related_name="nota_items")
     codigo = models.CharField(max_length=50, blank=True)
     descripcion = models.CharField(max_length=255)
+    categoria = models.CharField(max_length=50, blank=True)
+    almacenamiento = models.CharField(max_length=10, blank=True)
+    ram = models.CharField(max_length=10, blank=True)
     cantidad = models.DecimalField(max_digits=10, decimal_places=2, default=1)
     precio_unitario = models.DecimalField(max_digits=12, decimal_places=2)
     descuento = models.DecimalField(max_digits=12, decimal_places=2, default=0)

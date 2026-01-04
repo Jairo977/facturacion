@@ -11,6 +11,10 @@
     {% csrf_token %}
     <div class="row g-3">
       <div class="col-md-6">
+        <label class="form-label">Código</label>
+        {{ form.codigo|add_class:'form-control'|attr:'readonly:readonly' }}
+      </div>
+      <div class="col-md-6">
         <label class="form-label">Nombre</label>
         {{ form.nombre|add_class:'form-control' }}
       </div>
@@ -24,27 +28,19 @@
       </div>
       <div class="col-md-6 laptop-fields" id="almacenamiento-field" style="display: none;">
         <label class="form-label">Almacenamiento</label>
-        <select id="id_almacenamiento_select" class="form-control" name="almacenamiento" style="display: none;">
-          <option value="">---------</option>
-          <option value="128GB">128GB</option>
-          <option value="256GB">256GB</option>
-          <option value="512GB">512GB</option>
-          <option value="1000GB">1000GB (1TB)</option>
-        </select>
         {{ form.almacenamiento|add_class:'form-control' }}
       </div>
       <div class="col-md-6 laptop-fields" id="ram-field" style="display: none;">
         <label class="form-label">RAM</label>
-        <select id="id_ram_select" class="form-control" name="ram" style="display: none;">
-          <option value="">---------</option>
-          <option value="8GB">8GB</option>
-          <option value="16GB">16GB</option>
-        </select>
         {{ form.ram|add_class:'form-control' }}
       </div>
       <div class="col-md-6">
         <label class="form-label">Precio</label>
         {{ form.precio|add_class:'form-control' }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">SKU</label>
+        {{ form.sku|add_class:'form-control' }}
       </div>
     </div>
     <div class="mt-2">
@@ -57,35 +53,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     const categoriaSelect = document.querySelector('#id_categoria');
     const laptopFields = document.querySelectorAll('.laptop-fields');
-    const almacenamientoInput = document.querySelector('#id_almacenamiento');
-    const ramInput = document.querySelector('#id_ram');
-    const almacenamientoSelect = document.querySelector('#id_almacenamiento_select');
-    const ramSelect = document.querySelector('#id_ram_select');
 
     function toggleLaptopFields() {
         const isLaptop = categoriaSelect.value === 'laptop';
         laptopFields.forEach(field => {
             field.style.display = isLaptop ? 'block' : 'none';
         });
-        if (isLaptop) {
-            // Switch to selects
-            almacenamientoInput.style.display = 'none';
-            ramInput.style.display = 'none';
-            almacenamientoSelect.style.display = 'block';
-            ramSelect.style.display = 'block';
-            // Copy values
-            almacenamientoSelect.value = almacenamientoInput.value;
-            ramSelect.value = ramInput.value;
-        } else {
-            // Switch to inputs
-            almacenamientoSelect.style.display = 'none';
-            ramSelect.style.display = 'none';
-            almacenamientoInput.style.display = 'block';
-            ramInput.style.display = 'block';
-            // Copy values
-            almacenamientoInput.value = almacenamientoSelect.value;
-            ramInput.value = ramSelect.value;
-        }
     }
 
     categoriaSelect.addEventListener('change', toggleLaptopFields);

@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 from pathlib import Path
+import os
+from decouple import config
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-test-key'
-DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.100.46', '192.168.100.67', '0.0.0.0', '192.168.100.50']
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-test-key')
+DEBUG = config('DEBUG', default=True, cast=bool)
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost,192.168.100.46,192.168.100.67,0.0.0.0,192.168.100.50', cast=lambda v: [s.strip() for s in v.split(',')])
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -49,11 +52,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'facturas.wsgi.application'
 
+# Database - Ahora usa variables de entorno
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': config(
+        'DATABASE_URL',
+        default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
+        cast=dj_database_url.parse
+    )
 }
 
 AUTH_PASSWORD_VALIDATORS = [

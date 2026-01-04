@@ -20,8 +20,8 @@ class ProductoForm(forms.ModelForm):
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
             'tipo': forms.Select(attrs={'class': 'form-select'}),
             'categoria': forms.Select(attrs={'class': 'form-select'}),
-            'almacenamiento': forms.TextInput(attrs={'class': 'form-control'}),
-            'ram': forms.TextInput(attrs={'class': 'form-control'}),
+            'almacenamiento': forms.Select(attrs={'class': 'form-select'}),
+            'ram': forms.Select(attrs={'class': 'form-select'}),
             'precio': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01'}),
             'sku': forms.TextInput(attrs={'class': 'form-control'}),
         }
@@ -88,10 +88,13 @@ class NotaVentaForm(forms.ModelForm):
 class NotaItemForm(forms.ModelForm):
     class Meta:
         model = NotaItem
-        fields = ('codigo', 'descripcion', 'cantidad', 'precio_unitario', 'descuento')
+        fields = ('codigo', 'descripcion', 'categoria', 'almacenamiento', 'ram', 'cantidad', 'precio_unitario', 'descuento')
         widgets = {
             'codigo': forms.TextInput(attrs={'class': 'form-control producto-codigo'}),
             'descripcion': forms.Textarea(attrs={'class': 'form-control producto-descripcion', 'rows': 2}),
+            'categoria': forms.TextInput(attrs={'class': 'form-control producto-categoria', 'readonly': True}),
+            'almacenamiento': forms.TextInput(attrs={'class': 'form-control producto-almacenamiento', 'readonly': True}),
+            'ram': forms.TextInput(attrs={'class': 'form-control producto-ram', 'readonly': True}),
             'cantidad': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'value': '1'}),
             'precio_unitario': forms.NumberInput(attrs={'class': 'form-control producto-precio', 'step': '0.01'}),
             'descuento': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01', 'value': '0'}),

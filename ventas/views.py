@@ -228,6 +228,21 @@ def nota_create(request, pk=None):
             for item_form in valid_items:
                 item = item_form.save(commit=False)
                 item.nota = nota
+                
+                # Si hay un producto_id, buscar el producto y guardar la referencia
+                producto_id = item_form.cleaned_data.get('producto')
+                if producto_id:
+                    try:
+                        from .models import Producto
+                        producto = Producto.objects.get(id=producto_id)
+                        item.producto = producto
+                        # Asegurar que los campos específicos estén copiados
+                        item.categoria = producto.categoria
+                        item.almacenamiento = producto.almacenamiento
+                        item.ram = producto.ram
+                    except Producto.DoesNotExist:
+                        pass
+                
                 item.save()
                 items.append(item)
 

@@ -424,6 +424,10 @@
                 <tr style="border-bottom: 1px solid #eee;" data-form-index="{{ forloop.counter0 }}">
                   <td>
                     {{ f.codigo|add_class:'form-control form-control-sm producto-codigo'|attr:'placeholder:Ej: LAP001' }}
+                    {{ f.producto|add_class:'d-none' }}
+                    {{ f.categoria|add_class:'d-none' }}
+                    {{ f.almacenamiento|add_class:'d-none' }}
+                    {{ f.ram|add_class:'d-none' }}
                   </td>
                   <td>
                     {{ f.descripcion|add_class:'form-control form-control-sm producto-descripcion'|attr:'placeholder:Ej: Laptop HP Ryzen' }}

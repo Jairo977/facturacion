@@ -90,6 +90,10 @@ function autocompletarProducto(input, productoData, type) {
     const codigoInput = row.querySelector('.producto-codigo');
     const descripcionInput = row.querySelector('.producto-descripcion');
     const precioInput = row.querySelector('.producto-precio');
+    const productoInput = row.querySelector('input[name*="producto"]');
+    const categoriaInput = row.querySelector('input[name*="categoria"]');
+    const almacenamientoInput = row.querySelector('input[name*="almacenamiento"]');
+    const ramInput = row.querySelector('input[name*="ram"]');
 
     if (codigoInput && descripcionInput && precioInput) {
         codigoInput.value = productoData.codigo;
@@ -102,6 +106,12 @@ function autocompletarProducto(input, productoData, type) {
         }
         descripcionInput.value = descripcion;
         precioInput.value = productoData.precio;
+        
+        // Llenar campos ocultos
+        if (productoInput) productoInput.value = productoData.id;
+        if (categoriaInput) categoriaInput.value = productoData.categoria || '';
+        if (almacenamientoInput) almacenamientoInput.value = productoData.almacenamiento || '';
+        if (ramInput) ramInput.value = productoData.ram || '';
     }
 }
 
