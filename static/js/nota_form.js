@@ -178,11 +178,9 @@ function bloquearCamposCliente(bloquear) {
         const el = document.querySelector(`input[name="${name}"]`);
         if (el) {
             if (bloquear) {
-                el.setAttribute('readonly', 'readonly');
                 el.style.backgroundColor = '#f8f9fa';
                 el.style.opacity = '0.7';
             } else {
-                el.removeAttribute('readonly');
                 el.style.backgroundColor = '';
                 el.style.opacity = '';
             }
@@ -193,11 +191,9 @@ function bloquearCamposCliente(bloquear) {
     const dir = document.querySelector('textarea[name="cliente_direccion"]');
     if (dir) {
         if (bloquear) {
-            dir.setAttribute('readonly', 'readonly');
             dir.style.backgroundColor = '#f8f9fa';
             dir.style.opacity = '0.7';
         } else {
-            dir.removeAttribute('readonly');
             dir.style.backgroundColor = '';
             dir.style.opacity = '';
         }
@@ -354,17 +350,17 @@ function buscarClientePorDocumento(documento) {
                 document.querySelector('textarea[name="cliente_direccion"]').value = cliente.direccion || '';
                 document.getElementById('id_cliente').value = cliente.id;
 
-                // Bloquear campos cuando se encuentra cliente existente
-                bloquearCamposCliente(true);
+                // Permitir edición de campos incluso cuando se encuentra cliente
+                bloquearCamposCliente(false);
 
                 mostrarMensajeCliente('success',
-                    `Cliente encontrado: <strong>${cliente.nombres} ${cliente.apellidos}</strong>`,
+                    `Cliente encontrado: <strong>${cliente.nombres} ${cliente.apellidos}</strong>. Puede editar los datos si es necesario.`,
                     '<i data-lucide="check-circle"></i>');
-                mostrarBotonesCliente(false); // No mostrar botones para cliente existente
+                mostrarBotonesCliente(false); // No mostrar botones para cliente existente, pero permitir edición
             } else {
-                mostrarMensajeCliente('info',
+                mostrarMensajeCliente('danger',
                     'Cliente no encontrado. Complete los datos para crear uno nuevo.',
-                    '<i data-lucide="info"></i>');
+                    '<i data-lucide="alert-triangle"></i>');
                 limpiarCamposCliente();
                 // Desbloquear campos para crear cliente nuevo
                 bloquearCamposCliente(false);
