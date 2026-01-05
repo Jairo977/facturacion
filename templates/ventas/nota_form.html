@@ -404,42 +404,42 @@
           <!-- Items table -->
           {{ formset.management_form }}
           <div class="table-responsive">
-            <table class="table table-hover" id="items-table" style="margin-bottom: 0;">
-              <thead style="background: #f8f9fa;">
+            <table class="table table-hover" id="items-table" style="margin-bottom: 0; font-size: 14px;">
+              <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
                 <tr>
-                  <th style="color: #667eea; font-weight: 700;">Código</th>
-                  <th style="color: #667eea; font-weight: 700;">Descripción</th>
-                  <th style="color: #667eea; font-weight: 700;">Cantidad</th>
-                  <th style="color: #667eea; font-weight: 700;">Precio Unit.</th>
-                  <th style="color: #667eea; font-weight: 700;">Descuento</th>
-                  <th style="color: #667eea; font-weight: 700;">Acción</th>
+                  <th style="width: 12%; font-weight: 700; padding: 15px;">Código</th>
+                  <th style="width: 35%; font-weight: 700; padding: 15px;">Descripción</th>
+                  <th style="width: 10%; font-weight: 700; padding: 15px;">Cant.</th>
+                  <th style="width: 15%; font-weight: 700; padding: 15px;">Precio Unit.</th>
+                  <th style="width: 10%; font-weight: 700; padding: 15px;">Desc.</th>
+                  <th style="width: 8%; font-weight: 700; padding: 15px; text-align: center;">Acción</th>
                 </tr>
               </thead>
               <tbody id="items-tbody">
                 {% for f in formset %}
                 <tr style="border-bottom: 1px solid #eee;" data-form-index="{{ forloop.counter0 }}">
-                  <td>
-                    {{ f.codigo|add_class:'form-control form-control-sm producto-codigo'|attr:'placeholder:Ej: LAP001' }}
+                  <td style="padding: 12px;">
+                    {{ f.codigo|add_class:'form-control'|attr:'placeholder:Ej: LAP001' }}
                     {{ f.producto|add_class:'d-none' }}
                     {{ f.categoria|add_class:'d-none' }}
                     {{ f.almacenamiento|add_class:'d-none' }}
                     {{ f.ram|add_class:'d-none' }}
                   </td>
-                  <td>
-                    {{ f.descripcion|add_class:'form-control form-control-sm producto-descripcion'|attr:'placeholder:Ej: Laptop HP Ryzen' }}
+                  <td style="padding: 12px;">
+                    {{ f.descripcion|add_class:'form-control'|attr:'placeholder:Ej: Laptop HP Ryzen 5' }}
                   </td>
-                  <td>
-                    {{ f.cantidad|add_class:'form-control form-control-sm'|attr:'placeholder:1' }}
+                  <td style="padding: 12px;">
+                    {{ f.cantidad|add_class:'form-control'|attr:'placeholder:1' }}
                   </td>
-                  <td>
-                    {{ f.precio_unitario|add_class:'form-control form-control-sm producto-precio'|attr:'placeholder:350.00' }}
+                  <td style="padding: 12px;">
+                    {{ f.precio_unitario|add_class:'form-control producto-precio'|attr:'placeholder:350.00' }}
                   </td>
-                  <td>
-                    {{ f.descuento|add_class:'form-control form-control-sm'|attr:'placeholder:0' }}
+                  <td style="padding: 12px;">
+                    {{ f.descuento|add_class:'form-control'|attr:'placeholder:0' }}
                   </td>
-                  <td>
+                  <td style="padding: 12px; text-align: center;">
                     <button type="button" class="btn btn-sm btn-danger eliminar-item" title="Eliminar artículo">
-                      <svg class="lucide lucide-sm" width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                      <svg class="lucide lucide-sm" width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
                     </button>
                   </td>
                 </tr>
