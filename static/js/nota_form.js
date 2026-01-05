@@ -2,7 +2,7 @@
 const elementos = {};
 const searchCache = new Map();
 const controllers = new Map();
-const DEBUG = false; // Cambiar a true para activar logs
+const DEBUG = true; // Cambiar a true para activar logs
 
 // Debug helper
 const log = (...args) => DEBUG && console.log(...args);
@@ -164,10 +164,66 @@ function configurarProductos() {
     });
 }
 
-// Función para mostrar/ocultar botones de cliente
+// Función para cargar datos de cliente existente
+function cargarClienteExistente(clienteId) {
+    if (!clienteId) return;
+    
+    log('Cargando cliente existente:', clienteId);
+    
+    fetch(`/api/v1/clientes/${clienteId}/`)
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
+            log('Cliente cargado:', data);
+            
+            // Llenar campos con datos del cliente
+            document.querySelector('input[name="cliente_nombres"]').value = data.nombres || '';
+            document.querySelector('input[name="cliente_apellidos"]').value = data.apellidos || '';
+            document.querySelector('input[name="cliente_documento"]').value = data.documento || '';
+            document.querySelector('input[name="cliente_email"]').value = data.email || '';
+            document.querySelector('input[name="cliente_telefono"]').value = data.telefono || '';
+            document.querySelector('textarea[name="cliente_direccion"]').value = data.direccion || '';
+            
+            // Mostrar mensaje de cliente cargado
+            mostrarMensajeCliente('info', 
+                `Cliente <strong>${data.nombres} ${data.apellidos}</strong> cargado. Puede editar los datos si es necesario.`, 
+                '<i data-lucide="user"></i>');
+            
+            // Los botones están visibles por defecto ahora
+        })
+        .catch(error => {
+            logError('Error al cargar cliente:', error);
+            mostrarMensajeCliente('danger', 
+                'Error al cargar datos del cliente.', 
+                '<i data-lucide="alert-circle"></i>');
+        });
+}
+
+// Función para verificar si mostrar botones basado en campos llenos
+function verificarMostrarBotonesCliente() {
+    // Los botones están siempre visibles cuando los campos están desbloqueados
+    mostrarBotonesCliente(true);
+}
+
+// Función para mostrar/ocultar los botones de acción del cliente (segura)
 function mostrarBotonesCliente(mostrar) {
-    if (elementos.clienteActions) {
-        elementos.clienteActions.style.display = mostrar ? 'block' : 'none';
+    try {
+        const actions = document.getElementById('cliente_actions');
+        if (!actions) return;
+        if (mostrar) {
+            actions.style.display = 'flex';
+            actions.style.opacity = '1';
+            actions.removeAttribute('aria-hidden');
+        } else {
+            actions.style.display = 'none';
+            actions.style.opacity = '0';
+            actions.setAttribute('aria-hidden', 'true');
+        }
+        log('mostrarBotonesCliente:', mostrar);
+    } catch (err) {
+        logError('Error en mostrarBotonesCliente:', err);
     }
 }
 
@@ -200,9 +256,9 @@ function bloquearCamposCliente(bloquear) {
     }
 }
 
-// Función para crear un nuevo cliente
+// Función para crear o actualizar cliente
 function crearCliente() {
-    log('Creando nuevo cliente...');
+    log('Creando o actualizando cliente...');
     
     const clienteData = {
         nombres: document.querySelector('input[name="cliente_nombres"]').value.trim(),
@@ -212,6 +268,8 @@ function crearCliente() {
         telefono: document.querySelector('input[name="cliente_telefono"]').value.trim(),
         direccion: document.querySelector('textarea[name="cliente_direccion"]').value.trim()
     };
+    
+    log('Datos del cliente:', clienteData);
     
     // Validar campos requeridos
     if (!clienteData.nombres || !clienteData.apellidos || !clienteData.documento) {
@@ -226,10 +284,17 @@ function crearCliente() {
     if (guardarBtn) {
         guardarBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Guardando...';
         guardarBtn.disabled = true;
+        log('Botón deshabilitado');
+    } else {
+        logError('Botón guardar_cliente no encontrado');
     }
     
-    fetch('/api/v1/clientes/', {
-        method: 'POST',
+    const clienteId = document.getElementById('id_cliente').value;
+    const url = clienteId ? `/api/v1/clientes/${clienteId}/` : '/api/v1/clientes/';
+    const method = clienteId ? 'PUT' : 'POST';
+    
+    fetch(url, {
+        method: method,
         headers: {
             'Content-Type': 'application/json',
             'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
@@ -237,25 +302,24 @@ function crearCliente() {
         body: JSON.stringify(clienteData)
     })
     .then(response => {
+        log('Respuesta recibida:', response.status, response.statusText);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
     })
     .then(data => {
-        log('Cliente creado:', data);
+        log('Cliente guardado:', data);
         
         // Actualizar campo cliente oculto
         document.getElementById('id_cliente').value = data.id;
         
-        // Bloquear campos nuevamente
-        bloquearCamposCliente(true);
+        // Mantener campos desbloqueados para futuras ediciones
+        bloquearCamposCliente(false);
         
         // Mostrar mensaje de éxito
-        mostrarMensajeCliente('success', 
-            `Cliente <strong>${data.nombres} ${data.apellidos}</strong> creado exitosamente.`, 
-            '<i data-lucide="check-circle"></i>');
+        const mensaje = clienteId ? 'Cliente actualizado con éxito.' : 'Cliente creado con éxito.';
+        mostrarMensajeCliente('success', mensaje, '<i data-lucide="check-circle"></i>');
         
-        // Ocultar botones de acción
-        mostrarBotonesCliente(false);
+        // Los botones permanecen visibles para futuras ediciones
         
         // Limpiar campo de búsqueda
         if (elementos.buscarDocumentoInput) {
@@ -263,17 +327,21 @@ function crearCliente() {
         }
     })
     .catch(error => {
-        logError('Error al crear cliente:', error);
+        logError('Error al guardar cliente:', error);
         mostrarMensajeCliente('danger', 
-            `Error al crear cliente: ${error.message}`, 
+            `Error al guardar cliente: ${error.message}`, 
             '<i data-lucide="alert-circle"></i>');
     })
     .finally(() => {
+        log('Ejecutando finally - restaurando botón');
         // Restaurar botón
         if (guardarBtn) {
             guardarBtn.innerHTML = '<i data-lucide="save"></i> Guardar';
-            if (window.lucide) lucide.replace();
+            if (window.refreshLucideIcons) window.refreshLucideIcons();
             guardarBtn.disabled = false;
+            log('Botón restaurado');
+        } else {
+            logError('No se pudo restaurar el botón - guardarBtn es null');
         }
     });
 }
@@ -284,8 +352,8 @@ function mostrarMensajeCliente(tipo, mensaje, icono = '') {
     elementos.clienteMensaje.className = `alert alert-${tipo} d-block`;
     elementos.clienteMensaje.innerHTML = `${icono} ${mensaje}`;
     // Re-render Lucide icons for dynamically inserted content
-    if (window.lucide) {
-        lucide.replace();
+    if (window.refreshLucideIcons) {
+        window.refreshLucideIcons();
     }
     if (tipo === 'success') {
         setTimeout(() => {
@@ -318,8 +386,6 @@ function limpiarCamposCliente() {
 
 // Función para buscar cliente por documento
 function buscarClientePorDocumento(documento) {
-    log('Iniciando búsqueda de cliente:', documento);
-    
     if (!documento.trim()) {
         mostrarMensajeCliente('warning', 'Por favor, ingrese un documento para buscar.', '<i data-lucide="alert-triangle"></i>');
         return;
@@ -332,7 +398,7 @@ function buscarClientePorDocumento(documento) {
         elementos.buscarClienteBtn.disabled = true;
     }
 
-    const url = `/api/v1/clientes/buscar_por_documento/?documento=${encodeURIComponent(documento)}`;
+    const url = `/api/cliente/buscar/?documento=${encodeURIComponent(documento)}`;
 
     fetch(url)
         .then(response => {
@@ -341,7 +407,7 @@ function buscarClientePorDocumento(documento) {
         })
         .then(data => {
             if (data.encontrado) {
-                const cliente = data.cliente;
+                const cliente = data;
                 document.querySelector('input[name="cliente_nombres"]').value = cliente.nombres;
                 document.querySelector('input[name="cliente_apellidos"]').value = cliente.apellidos;
                 document.querySelector('input[name="cliente_documento"]').value = cliente.documento;
@@ -356,7 +422,6 @@ function buscarClientePorDocumento(documento) {
                 mostrarMensajeCliente('success',
                     `Cliente encontrado: <strong>${cliente.nombres} ${cliente.apellidos}</strong>. Puede editar los datos si es necesario.`,
                     '<i data-lucide="check-circle"></i>');
-                mostrarBotonesCliente(false); // No mostrar botones para cliente existente, pero permitir edición
             } else {
                 mostrarMensajeCliente('danger',
                     'Cliente no encontrado. Complete los datos para crear uno nuevo.',
@@ -368,7 +433,6 @@ function buscarClientePorDocumento(documento) {
             }
         })
         .catch(error => {
-            logError('Error al buscar cliente:', error);
             mostrarMensajeCliente('danger',
                 `Error: ${error.message}`,
                 '<i data-lucide="alert-circle"></i>');
@@ -376,7 +440,7 @@ function buscarClientePorDocumento(documento) {
         .finally(() => {
             if (elementos.buscarClienteBtn) {
                 elementos.buscarClienteBtn.innerHTML = '<i data-lucide="search"></i> Buscar';
-                if (window.lucide) lucide.replace();
+                if (window.refreshLucideIcons) window.refreshLucideIcons();
                 elementos.buscarClienteBtn.disabled = false;
             }
         });
@@ -384,26 +448,30 @@ function buscarClientePorDocumento(documento) {
 
 // Configurar event listeners
 function configurarEventListeners() {
-    log('Configurando event listeners...');
-    
     elementos.buscarClienteBtn = document.getElementById('buscar_cliente');
     elementos.buscarDocumentoInput = document.getElementById('buscar_documento');
-    elementos.probarBusquedaBtn = document.getElementById('probar_busqueda');
     elementos.clienteMensaje = document.getElementById('cliente_mensaje');
-    elementos.clienteActions = document.getElementById('cliente_actions');
     
-    mostrarBotonesCliente(false);
+    // Los botones están siempre visibles ahora
+    mostrarBotonesCliente(true);
     ocultarMensajeCliente();
     configurarProductos();
     
-    // Inicialmente bloquear campos del cliente
-    bloquearCamposCliente(true);
-
+    // Inicialmente desbloquear campos del cliente para permitir edición directa
+    bloquearCamposCliente(false);
+    
+    // Cargar cliente existente si hay uno seleccionado
+    const clienteId = document.getElementById('id_cliente')?.value;
+    if (clienteId) {
+        cargarClienteExistente(clienteId);
+    }
+    
     // Event listener para botón buscar cliente
     if (elementos.buscarClienteBtn) {
         elementos.buscarClienteBtn.addEventListener('click', function(e) {
             e.preventDefault();
-            buscarClientePorDocumento(elementos.buscarDocumentoInput.value.trim());
+            const documento = elementos.buscarDocumentoInput.value.trim();
+            buscarClientePorDocumento(documento);
         });
     }
     
@@ -417,6 +485,35 @@ function configurarEventListeners() {
         });
     }
 
+    // Event listener para agregar nuevo item
+    const btnAgregarItem = document.getElementById('agregar-item');
+    if (btnAgregarItem) {
+        btnAgregarItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            log('Agregar item clickeado');
+            agregarItem();
+        });
+    } else {
+        logError('Botón agregar-item no encontrado');
+    }
+
+    // Configurar listeners para botones eliminar ya existentes en la tabla
+    document.querySelectorAll('.eliminar-item').forEach(btn => {
+        // Evitar duplicar listeners
+        if (btn.dataset.configuredDelete === 'true') return;
+        btn.dataset.configuredDelete = 'true';
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const row = this.closest('tr');
+            if (!row) {
+                logError('No se encontró fila para eliminar');
+                return;
+            }
+            log('Eliminar item clickeado - fila index:', row.getAttribute('data-form-index'));
+            eliminarItem(row);
+        });
+    });
+
     // Event listener para botón crear cliente nuevo
     const crearClienteBtn = document.getElementById('crear_cliente');
     if (crearClienteBtn) {
@@ -428,22 +525,29 @@ function configurarEventListeners() {
             mostrarMensajeCliente('info', 
                 'Complete los datos del nuevo cliente y haga clic en "Guardar".', 
                 '<i data-lucide="user-plus"></i>');
-            mostrarBotonesCliente(true);
             
             // Limpiar campo de búsqueda
             if (elementos.buscarDocumentoInput) {
                 elementos.buscarDocumentoInput.value = '';
             }
+            // Los botones permanecen visibles
         });
     }
 
     // Event listener para botón guardar cliente
     const guardarClienteBtn = document.getElementById('guardar_cliente');
     if (guardarClienteBtn) {
+        log('Configurando event listener para guardar_cliente');
         guardarClienteBtn.addEventListener('click', function(e) {
             e.preventDefault();
+            log('Botón guardar_cliente clickeado');
+            // Cambiar color del botón para feedback visual
+            this.style.backgroundColor = '#28a745';
+            this.style.borderColor = '#28a745';
             crearCliente();
         });
+    } else {
+        logError('Botón guardar_cliente no encontrado');
     }
 
     // Event listener para botón cancelar cliente
@@ -451,30 +555,18 @@ function configurarEventListeners() {
     if (cancelarClienteBtn) {
         cancelarClienteBtn.addEventListener('click', function(e) {
             e.preventDefault();
+            log('Botón cancelar cliente clickeado');
+            // Cambiar color del botón para feedback visual
+            this.style.backgroundColor = '#6c757d';
+            this.style.borderColor = '#6c757d';
             limpiarCamposCliente();
             mostrarMensajeCliente('info', 
-                'Operación cancelada. Busque un cliente existente o cree uno nuevo.', 
+                'Campos limpiados. Puede buscar un cliente existente o crear uno nuevo.', 
                 '<i data-lucide="x"></i>');
-            mostrarBotonesCliente(false);
+            // Los botones permanecen visibles
         });
+        log('=== CONFIGURACIÓN DE EVENT LISTENERS COMPLETADA ===');
     }
-
-    // Event listener para botón agregar item
-    const btnAgregarItem = document.getElementById('agregar-item');
-    if (btnAgregarItem) {
-        btnAgregarItem.addEventListener('click', function(e) {
-            e.preventDefault();
-            agregarItem();
-        });
-    }
-
-    // Event listeners para botones eliminar items
-    document.querySelectorAll('.eliminar-item').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            eliminarItem(this.closest('tr'));
-        });
-    });
 }
 
 // Función para validar el formulario antes de enviar
@@ -547,7 +639,7 @@ function agregarItem() {
     });
     
     tbody.appendChild(newRow);
-    if (window.lucide) lucide.replace();
+    if (window.refreshLucideIcons) window.refreshLucideIcons();
     formsetTotalForms.value = currentIndex + 1;
     
     // Configurar productos para los nuevos inputs
@@ -584,7 +676,9 @@ function eliminarItem(row) {
 
 // Ejecutar cuando el DOM esté completamente cargado
 if (document.readyState === 'loading') {
+    log('DOM aún cargando, esperando DOMContentLoaded');
     document.addEventListener('DOMContentLoaded', configurarEventListeners);
 } else {
+    log('DOM ya cargado, ejecutando configurarEventListeners inmediatamente');
     configurarEventListeners();
 }
