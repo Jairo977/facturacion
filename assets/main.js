@@ -4,7 +4,7 @@ const luc = lucideModule.default || lucideModule;
 window.lucide = luc;
 
 function init() {
-  try { luc.replace({ 'stroke-width': 1.5, 'width': 20, 'height': 20 }); } catch (e) {}
+  try { luc.createIcons({ 'stroke-width': 1.5, 'width': 20, 'height': 20 }); } catch (e) {}
 }
 
 if (document.readyState === 'loading') {

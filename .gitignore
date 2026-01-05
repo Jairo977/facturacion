@@ -89,7 +89,7 @@ backup/
 node_modules/
 
 # Build outputs
-static/dist/
+# static/dist/
 
 # OS
 Thumbs.db
