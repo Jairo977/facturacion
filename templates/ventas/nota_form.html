@@ -324,6 +324,63 @@
     color: white;
   }
 
+  /* Ajustes para tabla de items: más espacio y inputs legibles */
+  #items-table th {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+  }
+
+  #items-table td {
+    vertical-align: middle;
+  }
+
+  /* Inputs dentro de la tabla */
+  #items-table .form-control {
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+
+  /* Código: ancho fijo razonable */
+  #items-table .producto-codigo {
+    max-width: 140px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Descripción: ocupar más espacio */
+  #items-table .producto-descripcion {
+    min-width: 260px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Cantidad, precio y descuento: centrados y con ancho cómodo */
+  #items-table input[name*="cantidad"],
+  #items-table .producto-precio,
+  #items-table input[name*="descuento"] {
+    max-width: 120px;
+    width: 110px;
+    text-align: center;
+  }
+
+  /* Botón eliminar: más consistente */
+  #items-table .eliminar-item {
+    padding: 8px 10px !important;
+    min-width: 44px !important;
+  }
+
+  /* Forzar que la tabla no se vea demasiado comprimida en móviles */
+  .table-responsive { overflow-x: auto; }
+
+  @media (max-width: 768px) {
+    #items-table th, #items-table td { padding: 8px; }
+    #items-table .producto-descripcion { min-width: 200px; }
+    #items-table input[name*="cantidad"], #items-table .producto-precio { width: 90px; }
+  }
+
 </style>
 
 <div class="page-header text-center">
