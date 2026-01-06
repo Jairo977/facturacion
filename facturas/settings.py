@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-test-key')
 DEBUG = config('DEBUG', default=True, cast=bool)
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost,192.168.100.46,192.168.100.67,0.0.0.0,192.168.100.50', cast=lambda v: [s.strip() for s in v.split(',')])
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost,192.168.100.46,192.168.100.67,192.168.100.67:8000,0.0.0.0,192.168.100.50', cast=lambda v: [s.strip() for s in v.split(',')])
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -52,26 +52,34 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'facturas.wsgi.application'
 
-# Database - Ahora usa variables de entorno (REQUIERE Postgres en DATABASE_URL)
-from django.core.exceptions import ImproperlyConfigured
+# Database
+if DEBUG:
+    # Use SQLite for development
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    # Production: use PostgreSQL from DATABASE_URL
+    DATABASE_URL = config('DATABASE_URL', default=None)
+    if not DATABASE_URL:
+        raise ImproperlyConfigured(
+            'DATABASE_URL is required and must point to a Postgres database.\n'
+            'Set it in your .env file, e.g.:\n'
+            "DATABASE_URL='postgres://USER:PASS@HOST:5432/DBNAME'"
+        )
 
-DATABASE_URL = config('DATABASE_URL', default=None)
-if not DATABASE_URL:
-    raise ImproperlyConfigured(
-        'DATABASE_URL is required and must point to a Postgres database.\n'
-        'Set it in your .env file, e.g.:\n'
-        "DATABASE_URL='postgres://USER:PASS@HOST:5432/DBNAME'"
-    )
+    # Parse the DATABASE_URL and ensure it's not sqlite
+    db_config = dj_database_url.parse(DATABASE_URL)
+    eng = (db_config.get('ENGINE') or '').lower()
+    if 'sqlite' in eng or DATABASE_URL.startswith('sqlite:'):
+        raise ImproperlyConfigured('DATABASE_URL must point to a Postgres database, not sqlite')
 
-# Parse the DATABASE_URL and ensure it's not sqlite
-db_config = dj_database_url.parse(DATABASE_URL)
-eng = (db_config.get('ENGINE') or '').lower()
-if 'sqlite' in eng or DATABASE_URL.startswith('sqlite:'):
-    raise ImproperlyConfigured('DATABASE_URL must point to a Postgres database, not sqlite')
-
-DATABASES = {
-    'default': db_config
-}
+    DATABASES = {
+        'default': db_config
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
