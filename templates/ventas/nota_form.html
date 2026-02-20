@@ -466,38 +466,43 @@
                 <tr>
                   <th style="width: 12%; font-weight: 700; padding: 15px;">Código</th>
                   <th style="width: 35%; font-weight: 700; padding: 15px;">Descripción</th>
-                  <th style="width: 10%; font-weight: 700; padding: 15px;">Cant.</th>
-                  <th style="width: 15%; font-weight: 700; padding: 15px;">Precio Unit.</th>
-                  <th style="width: 10%; font-weight: 700; padding: 15px;">Desc.</th>
-                  <th style="width: 8%; font-weight: 700; padding: 15px; text-align: center;">Acción</th>
+                  <th style="width: 8%; font-weight: 700; padding: 15px;">Cant.</th>
+                  <th style="width: 14%; font-weight: 700; padding: 15px;">Precio Unit.</th>
+                  <th style="width: 8%; font-weight: 700; padding: 15px;">Desc.</th>
+                  <th style="width: 10%; font-weight: 700; padding: 15px; text-align: center;">Acción</th>
                 </tr>
               </thead>
               <tbody id="items-tbody">
                 {% for f in formset %}
                 <tr style="border-bottom: 1px solid #eee;" data-form-index="{{ forloop.counter0 }}">
                   <td style="padding: 12px;">
-                    {{ f.codigo|add_class:'form-control'|attr:'placeholder:Ej: LAP001' }}
-                    {{ f.producto|add_class:'d-none' }}
-                    {{ f.categoria|add_class:'d-none' }}
-                    {{ f.almacenamiento|add_class:'d-none' }}
-                    {{ f.ram|add_class:'d-none' }}
+                    {{ f.codigo|add_class:'form-control producto-codigo'|attr:'placeholder:Ej: LAP001' }}
+                    {{ f.producto|add_class:'d-none item-producto-id' }}
+                    {{ f.categoria|add_class:'d-none item-categoria' }}
+                    {{ f.almacenamiento|add_class:'d-none item-almacenamiento' }}
+                    {{ f.ram|add_class:'d-none item-ram' }}
                   </td>
                   <td style="padding: 12px;">
-                    {{ f.descripcion|add_class:'form-control'|attr:'placeholder:Ej: Laptop HP Ryzen 5' }}
+                    {{ f.descripcion|add_class:'form-control producto-descripcion'|attr:'placeholder:Ej: Laptop HP Ryzen 5' }}
                   </td>
                   <td style="padding: 12px;">
-                    {{ f.cantidad|add_class:'form-control'|attr:'placeholder:1' }}
+                    {{ f.cantidad|add_class:'form-control item-cantidad'|attr:'placeholder:1' }}
                   </td>
                   <td style="padding: 12px;">
-                    {{ f.precio_unitario|add_class:'form-control producto-precio'|attr:'placeholder:350.00' }}
+                    {{ f.precio_unitario|add_class:'form-control producto-precio item-precio'|attr:'placeholder:350.00' }}
                   </td>
                   <td style="padding: 12px;">
-                    {{ f.descuento|add_class:'form-control'|attr:'placeholder:0' }}
+                    {{ f.descuento|add_class:'form-control item-descuento'|attr:'placeholder:0' }}
                   </td>
                   <td style="padding: 12px; text-align: center;">
-                    <button type="button" class="btn btn-sm btn-danger eliminar-item" title="Eliminar artículo">
-                      <svg class="lucide lucide-sm" width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-                    </button>
+                    <div class="d-flex gap-1 justify-content-center">
+                      <button type="button" class="btn btn-sm btn-success agregar-catalogo" title="Guardar como producto nuevo en catálogo" style="border-radius: 6px; padding: 6px 8px; background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); border: none;">
+                        <svg class="lucide lucide-sm" width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="white" stroke-width="1.5" fill="none"/><polyline points="17 21 17 13 7 13 7 21" stroke="white" stroke-width="1.5" fill="none"/></svg>
+                      </button>
+                      <button type="button" class="btn btn-sm btn-danger eliminar-item" title="Eliminar artículo">
+                        <svg class="lucide lucide-sm" width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                      </button>
+                    </div>
                   </td>
                 </tr>
                 {% endfor %}

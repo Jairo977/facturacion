@@ -32,7 +32,7 @@ from .serializers import (
 )
 
 
-def generar_pdf_nota(nota):
+def util_generar_pdf_nota(nota):
     """Genera PDF de la nota de venta usando xhtml2pdf"""
     if not PDF_AVAILABLE:
         raise ImportError("xhtml2pdf no está instalado. Instala con: pip install xhtml2pdf")
@@ -139,7 +139,8 @@ Empresa: {settings.COMPANY['NAME']}"""
     return pdf_bytes
 
 
-def enviar_pdf_email(nota, pdf_bytes):
+def util_enviar_pdf_email(nota, pdf_bytes):
+
     """Envía el PDF de la nota por email al cliente"""
     if not nota.cliente.email:
         logging.warning(f"No se puede enviar email: cliente {nota.cliente} no tiene email")
@@ -416,8 +417,8 @@ class NotaVentaViewSet(viewsets.ModelViewSet):
             # Enviar PDF por email si el cliente tiene email
             if nota.cliente.email:
                 try:
-                    pdf_bytes = generar_pdf_nota(nota)
-                    enviado = enviar_pdf_email(nota, pdf_bytes)
+                    pdf_bytes = util_generar_pdf_nota(nota)
+                    enviado = util_enviar_pdf_email(nota, pdf_bytes)
                     if enviado:
                         response.data['email_enviado'] = True
                         response.data['mensaje_email'] = 'PDF enviado exitosamente al cliente'
@@ -427,7 +428,8 @@ class NotaVentaViewSet(viewsets.ModelViewSet):
                 except Exception as e:
                     logging.error(f"Error enviando email automático para nota {nota.numero}: {e}")
                     response.data['email_enviado'] = False
-                    response.data['mensaje_email'] = 'Error al enviar el email'
+                    response.data['mensaje_email'] = f'Error al enviar el email: {str(e)}'
+
             else:
                 response.data['email_enviado'] = False
                 response.data['mensaje_email'] = 'Cliente sin email registrado'
@@ -761,8 +763,8 @@ class NotaVentaViewSet(viewsets.ModelViewSet):
             )
         
         try:
-            pdf_bytes = generar_pdf_nota(nota)
-            enviado = enviar_pdf_email(nota, pdf_bytes)
+            pdf_bytes = util_generar_pdf_nota(nota)
+            enviado = util_enviar_pdf_email(nota, pdf_bytes)
             
             if enviado:
                 return Response({
@@ -772,9 +774,10 @@ class NotaVentaViewSet(viewsets.ModelViewSet):
                 })
             else:
                 return Response(
-                    {'error': 'Error al enviar el email'},
-                    status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                    {'error': 'No se pudo enviar el correo electrónico. Verifique la configuración del servidor de correo.'},
+                    status=status.HTTP_400_BAD_REQUEST
                 )
+
         except ImportError as e:
             return Response(
                 {'error': str(e)},

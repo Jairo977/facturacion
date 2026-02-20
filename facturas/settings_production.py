@@ -124,16 +124,17 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = config('EMAIL_HOST', default='smtp-relay.brevo.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
-EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='9d2ac2001@smtp-brevo.com')
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='chokhmatech@gmail.com')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='Chokma Tech <jwruiz@espe.edu.ec>')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='Chokma Tech <chokhmatech@gmail.com>')
 
 # Company data
 COMPANY = {
     'NAME': config('COMPANY_NAME', default='Chokma Tech'),
     'ADDRESS': config('COMPANY_ADDRESS', default='Bolivia y 9 de octubre Riobamba-Ecuador'),
     'PHONE': config('COMPANY_PHONE', default='0961286799'),
-    'EMAIL': config('COMPANY_EMAIL', default='ruizsaenzj@yahoo.com'),
+    'EMAIL': config('COMPANY_EMAIL', default='chokhmatech@gmail.com'),
+    'WEBSITE': config('COMPANY_WEBSITE', default='www.chokhmatech.com'),
     'SERIE': config('COMPANY_SERIE', default='001'),
     'SUCURSAL': config('COMPANY_SUCURSAL', default='001'),
 }

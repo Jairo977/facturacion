@@ -70,19 +70,47 @@ class NotaVentaForm(forms.ModelForm):
         cliente = cleaned_data.get('cliente')
         cliente_nombres = cleaned_data.get('cliente_nombres')
 
-        # Solo validar cliente si se está intentando enviar el formulario con datos
-        # Si no hay cliente ni datos de cliente, permitir que continúe (para búsqueda)
         if not cliente and not cliente_nombres:
-            # No hacer validación estricta aquí, dejar que el JavaScript maneje la UX
             pass
         elif not cliente and cliente_nombres:
-            # Si hay datos para crear un cliente, validar que estén completos
             required_fields = ['cliente_nombres', 'cliente_apellidos', 'cliente_documento']
             for field in required_fields:
                 if not cleaned_data.get(field):
-                    raise forms.ValidationError(f"El campo {field.replace('cliente_', '')} es requerido para crear un nuevo cliente.")
+                    self.add_error(field, f"Este campo es requerido.")
         
         return cleaned_data
+
+    def save(self, commit=True):
+        nota = super().save(commit=False)
+        cliente = self.cleaned_data.get('cliente')
+        cliente_nombres = self.cleaned_data.get('cliente_nombres')
+        
+        if not cliente and cliente_nombres:
+            documento = self.cleaned_data.get('cliente_documento')
+            cliente, created = Cliente.objects.get_or_create(
+                documento=documento,
+                defaults={
+                    'nombres': cliente_nombres,
+                    'apellidos': self.cleaned_data.get('cliente_apellidos'),
+                    'email': self.cleaned_data.get('cliente_email'),
+                    'telefono': self.cleaned_data.get('cliente_telefono'),
+                    'direccion': self.cleaned_data.get('cliente_direccion'),
+                }
+            )
+            if not created:
+                cliente.nombres = cliente_nombres
+                cliente.apellidos = self.cleaned_data.get('cliente_apellidos')
+                cliente.email = self.cleaned_data.get('cliente_email')
+                cliente.telefono = self.cleaned_data.get('cliente_telefono')
+                cliente.direccion = self.cleaned_data.get('cliente_direccion')
+                cliente.save()
+            
+            nota.cliente = cliente
+        
+        if commit:
+            nota.save()
+        return nota
+
 
 
 class NotaItemForm(forms.ModelForm):
